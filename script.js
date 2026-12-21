@@ -93,37 +93,15 @@ const trKeyTranslations = {
   "shared.role": "Yöneylem Araştırması ve Yapay Zeka Profesörü",
   "shared.photoAlt": "Can B. Kalayci portresi",
   "shared.topNavAria": "Ana gezinme",
-  "home.subtitle": "Yöneylem Araştırması ve Yapay Zeka Profesörü",
   "home.address": `Endüstri Mühendisliği Bölümü,
-          <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer">
-            Pamukkale Üniversitesi
-          </a>
+          <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer">Pamukkale Üniversitesi</a>
           <br />
           Kınıklı Kampüsü, 20160 Denizli, Türkiye`,
   "home.bio1": "Karmaşık karar sistemleri için optimizasyon ve yapay zeka yöntemleri üzerine çalışıyorum; özellikle rotalama, sürdürülebilir üretim, söküm hattı dengeleme ve kombinatoryal optimizasyona odaklanıyorum.",
   "home.bio2": "Güncel çalışmalarım hibrit metasezgiselleri, makine öğrenmesi destekli optimizasyonu ve endüstri mühendisliği uygulamaları için sürdürülebilirlik odaklı modellemeyi kapsamaktadır.",
-  "home.quickLinksHeading": "Hızlı Bağlantılar",
-  "home.quickLinksList": `<li>
-            <a href="/cv/">Özgeçmiş (Web Sürümü)</a>
-          </li>
-          <li>
-            <a href="/research/">Araştırma alanları ve seçili yayınlar</a>
-          </li>
-          <li>
-            <a href="/publications/">Tam yayın listesi</a>
-          </li>
-          <li>
-            <a href="/teaching/">Dersler ve danışmanlıklar</a>
-          </li>
-          <li>
-            <a href="/projects/">Akademik projeler ve uygulamalar</a>
-          </li>
-          <li>
-            <a href="/experience/">Akademik ve profesyonel deneyim</a>
-          </li>
-          <li>
-            <a href="/service/">Akademik hizmetler, editörlük ve ödüller</a>
-          </li>`,
+  "home.selectedHeading": "Son Yayınlar",
+  "notFound.title": "Sayfa bulunamadı",
+  "notFound.text": `Aradığınız sayfa bulunamadı. <a href="/">Ana sayfaya</a> dönebilirsiniz.`,
   "cv.title": "Özgeçmiş",
   "cv.subtitle": "Kapsamlı akademik profil",
   "cv.researchHeading": "Araştırma Alanları",

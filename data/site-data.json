@@ -9,14 +9,6 @@
       }
     },
     {
-      "key": "cv",
-      "href": "/cv/",
-      "label": {
-        "en": "CV",
-        "tr": "CV"
-      }
-    },
-    {
       "key": "research",
       "href": "/research/",
       "label": {
@@ -41,27 +33,11 @@
       }
     },
     {
-      "key": "projects",
-      "href": "/projects/",
+      "key": "cv",
+      "href": "/cv/",
       "label": {
-        "en": "Projects",
-        "tr": "Projeler"
-      }
-    },
-    {
-      "key": "experience",
-      "href": "/experience/",
-      "label": {
-        "en": "Experience",
-        "tr": "Deneyim"
-      }
-    },
-    {
-      "key": "service",
-      "href": "/service/",
-      "label": {
-        "en": "Service & Awards",
-        "tr": "Hizmet ve Ödüller"
+        "en": "CV",
+        "tr": "CV"
       }
     }
   ],
@@ -129,5 +105,44 @@
         "tr": "Scopus"
       }
     }
-  ]
+  ],
+  "cvSubnav": [
+    {
+      "key": "cv",
+      "href": "/cv/",
+      "label": {
+        "en": "Overview",
+        "tr": "Genel Bakış"
+      }
+    },
+    {
+      "key": "projects",
+      "href": "/projects/",
+      "label": {
+        "en": "Projects",
+        "tr": "Projeler"
+      }
+    },
+    {
+      "key": "experience",
+      "href": "/experience/",
+      "label": {
+        "en": "Experience",
+        "tr": "Deneyim"
+      }
+    },
+    {
+      "key": "service",
+      "href": "/service/",
+      "label": {
+        "en": "Service & Awards",
+        "tr": "Hizmet ve Ödüller"
+      }
+    }
+  ],
+  "site": {
+    "url": "https://cbkalayci.github.io",
+    "name": "Can B. Kalayci",
+    "image": "/assets/can-b-kalayci-photo.png"
+  }
 }
