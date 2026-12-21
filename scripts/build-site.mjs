@@ -114,8 +114,8 @@ for (const page of pages) {
   if (page.file === "research/index.html") {
     updated = replaceOrThrow(
       updated,
-      /<h2[^>]*>Selected Journal Publications<\/h2>\s*<ol class="pub-list">[\s\S]*?<\/ol>/,
-      `<h2 data-i18n-key="research.selectedHeading">Selected Journal Publications</h2>\n${researchSelectedHtml}`,
+      /<h2[^>]*>Selected Publications<\/h2>\s*<ol class="pub-list">[\s\S]*?<\/ol>/,
+      `<h2 data-i18n-key="research.selectedHeading">Selected Publications</h2>\n${researchSelectedHtml}`,
       page.file,
       "selected publications block"
     );
@@ -179,7 +179,7 @@ function renderSubnav(activeKey) {
       return `          <a${activeAttrs} href="${item.href}" data-i18n-en="${en}" data-i18n-tr="${tr}">${en}</a>`;
     })
     .join("\n");
-  return `<nav class="subnav" aria-label="CV sections">\n${links}\n        </nav>`;
+  return `<nav class="subnav" aria-label="CV sections" data-i18n-key="shared.cvSubnavAria" data-i18n-attr="aria-label">\n${links}\n        </nav>`;
 }
 
 function renderSeoBlock(page, html) {
