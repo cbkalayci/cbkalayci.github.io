@@ -12,7 +12,7 @@ const pages = [
   { file: "research/index.html", activeNav: "research" },
   { file: "publications/index.html", activeNav: "publications" },
   { file: "teaching/index.html", activeNav: "teaching" },
-  { file: "projects/index.html", activeNav: "cv", subnav: "projects" },
+  { file: "projects/index.html", activeNav: "projects" },
   { file: "experience/index.html", activeNav: "cv", subnav: "experience" },
   { file: "service/index.html", activeNav: "cv", subnav: "service" },
   { file: "404.html", activeNav: null, noindex: true }

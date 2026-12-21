@@ -49,7 +49,7 @@ test("publications search and year filters work", async ({ page }) => {
 });
 
 test("CV sub-pages share the CV section navigation", async ({ page }) => {
-  for (const route of ["/cv/", "/projects/", "/experience/", "/service/"]) {
+  for (const route of ["/cv/", "/experience/", "/service/"]) {
     await page.goto(route);
     await expect(page.locator(".top-nav a.is-active")).toHaveAttribute("href", "/cv/");
     await expect(page.locator(".subnav a.is-active")).toHaveAttribute("href", route);
@@ -60,4 +60,11 @@ test("home page lists recent publications", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".home-pubs > li")).toHaveCount(4);
   await expect(page.locator("h1")).toHaveText("Can B. Kalayci, Ph.D.");
+});
+
+test("projects page is in the main menu", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".top-nav a[href='/projects/']").click();
+  await expect(page.locator(".top-nav a.is-active")).toHaveAttribute("href", "/projects/");
+  await expect(page.locator(".subnav")).toHaveCount(0);
 });
