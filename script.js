@@ -53,7 +53,7 @@ const pageHeadTranslations = {
       description: "Teaching and supervision activities of Can B. Kalayci."
     },
     tr: {
-      title: "Eğitim | Can B. Kalayci",
+      title: "Öğretim | Can B. Kalayci",
       description: "Can B. Kalayci'nin öğretim ve danışmanlık faaliyetleri."
     }
   },
@@ -77,6 +77,16 @@ const pageHeadTranslations = {
       description: "Can B. Kalayci'nin akademik ve profesyonel deneyimi."
     }
   },
+  "/404.html/": {
+    en: {
+      title: "Page not found | Can B. Kalayci",
+      description: "Page not found."
+    },
+    tr: {
+      title: "Sayfa bulunamadı | Can B. Kalayci",
+      description: "Sayfa bulunamadı."
+    }
+  },
   "/service/": {
     en: {
       title: "Service & Awards | Can B. Kalayci",
@@ -93,37 +103,16 @@ const trKeyTranslations = {
   "shared.role": "Yöneylem Araştırması ve Yapay Zeka Profesörü",
   "shared.photoAlt": "Can B. Kalayci portresi",
   "shared.topNavAria": "Ana gezinme",
-  "home.subtitle": "Yöneylem Araştırması ve Yapay Zeka Profesörü",
+  "shared.cvSubnavAria": "Özgeçmiş bölümleri",
   "home.address": `Endüstri Mühendisliği Bölümü,
-          <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer">
-            Pamukkale Üniversitesi
-          </a>
+          <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer">Pamukkale Üniversitesi</a>
           <br />
           Kınıklı Kampüsü, 20160 Denizli, Türkiye`,
   "home.bio1": "Karmaşık karar sistemleri için optimizasyon ve yapay zeka yöntemleri üzerine çalışıyorum; özellikle rotalama, sürdürülebilir üretim, söküm hattı dengeleme ve kombinatoryal optimizasyona odaklanıyorum.",
   "home.bio2": "Güncel çalışmalarım hibrit metasezgiselleri, makine öğrenmesi destekli optimizasyonu ve endüstri mühendisliği uygulamaları için sürdürülebilirlik odaklı modellemeyi kapsamaktadır.",
-  "home.quickLinksHeading": "Hızlı Bağlantılar",
-  "home.quickLinksList": `<li>
-            <a href="/cv/">Özgeçmiş (Web Sürümü)</a>
-          </li>
-          <li>
-            <a href="/research/">Araştırma alanları ve seçili yayınlar</a>
-          </li>
-          <li>
-            <a href="/publications/">Tam yayın listesi</a>
-          </li>
-          <li>
-            <a href="/teaching/">Dersler ve danışmanlıklar</a>
-          </li>
-          <li>
-            <a href="/projects/">Akademik projeler ve uygulamalar</a>
-          </li>
-          <li>
-            <a href="/experience/">Akademik ve profesyonel deneyim</a>
-          </li>
-          <li>
-            <a href="/service/">Akademik hizmetler, editörlük ve ödüller</a>
-          </li>`,
+  "home.selectedHeading": "Son Yayınlar",
+  "notFound.title": "Sayfa bulunamadı",
+  "notFound.text": `Aradığınız sayfa bulunamadı. <a href="/">Ana sayfaya</a> dönebilirsiniz.`,
   "cv.title": "Özgeçmiş",
   "cv.subtitle": "Kapsamlı akademik profil",
   "cv.researchHeading": "Araştırma Alanları",
@@ -156,17 +145,14 @@ const trKeyTranslations = {
             </a>
           </li>
           <li>
-            <strong>Pamukkale University</strong>, Denizli, Türkiye (2005-2008)<br />
+            <strong>Pamukkale Üniversitesi</strong>, Denizli, Türkiye (2005-2008)<br />
             Endüstri Mühendisliğinde Yüksek Lisans<br />
             Tez:
-            <em>
-              A Student Success-Oriented Examination Timetabling Model and Its Software
-              Implementation
-            </em><br />
+            <em>Öğrenci Başarısı Odaklı Bir Sınav Çizelgeleme Modeli ve Yazılım Uygulaması</em><br />
             Danışman: Prof. Askiner Gungor
           </li>
           <li>
-            <strong>Sakarya University</strong>, Sakarya, Türkiye (2001-2005)<br />
+            <strong>Sakarya Üniversitesi</strong>, Sakarya, Türkiye (2001-2005)<br />
             Bilgisayar Mühendisliğinde Lisans, Yüksek Onur Derecesiyle Mezuniyet
           </li>`,
   "cv.skillsHeading": "Teknik Beceriler",
@@ -174,7 +160,7 @@ const trKeyTranslations = {
           <li><strong>Optimizasyon:</strong> Gurobi, IBM CPLEX</li>
           <li><strong>Veri Analizi ve Makine Öğrenmesi:</strong> pandas, NumPy, Scikit-learn</li>
           <li><strong>Bilimsel Yazım:</strong> LaTeX, Overleaf</li>`,
-  "cv.languagesHeading": "Yabancı Diller",
+  "cv.languagesHeading": "Diller",
   "cv.languagesList": `<li><strong>İngilizce:</strong> C1-C2 (Yetkin)</li>
           <li><strong>Türkçe:</strong> Anadili (C2)</li>`,
   "research.title": "Araştırma",
@@ -191,10 +177,10 @@ const trKeyTranslations = {
             <strong>Sürdürülebilirlik:</strong> döngüsel üretim sistemleri ve çevresel açıdan
             duyarlı karar modelleri.
           </li>`,
-  "research.selectedHeading": "Seçili Dergi Yayınları",
+  "research.selectedHeading": "Seçili Yayınlar",
   "publications.title": "Yayınlar",
   "publications.filtersAria": "Yayın filtreleri",
-  "teaching.title": "Eğitim",
+  "teaching.title": "Öğretim",
   "teaching.coursesHeading": "Dersler",
   "teaching.coursesList": `<li>ENM 543 - Endüstri Mühendisliğinde Yapay Zeka Yöntemleri</li>
           <li>IENG 435 - Problem Çözmede Sezgisel Yöntemler</li>
@@ -245,7 +231,7 @@ const trKeyTranslations = {
             <em>Optimum Portföy Yönetimi için Sezgisel Yaklaşımlar.</em>
           </li>`,
   "projects.title": "Projeler",
-  "projects.subtitle": "Destekli araştırma projeleri ve fonlar",
+  "projects.subtitle": "Desteklenen araştırma projeleri ve hibeler",
   "projects.heading": "Araştırma Projeleri",
   "projects.list": `<li>
             <strong>Sürdürülebilir Kısmi Söküm Hattı Dengeleme Problemi için Yeni Modeller ve Çözüm Yaklaşımları</strong>
@@ -282,7 +268,7 @@ const trKeyTranslations = {
   "experience.title": "Deneyim",
   "experience.subtitle": "Akademik ve profesyonel roller",
   "experience.list": `<li>
-            <strong>Dekan Yardımcısı</strong>, Mühendislik Fakültesi, Pamukkale University,
+            <strong>Dekan Yardımcısı</strong>, Mühendislik Fakültesi, Pamukkale Üniversitesi,
             Denizli, Türkiye (2021-2022). Akademik planlama ve kalite güvence süreçlerini
             yürüttü, disiplinler arası iş birliği girişimlerini koordine etti.
           </li>
@@ -306,20 +292,20 @@ const trKeyTranslations = {
   "service.serviceHeading": "Akademik Hizmetler",
   "service.serviceList": `<li>
             <strong>TÜBİTAK Proje Değerlendiricisi ve Panelisti</strong>,
-            Endüstri Mühendisliği Bölümü, Pamukkale University (2015-Devam Ediyor).
+            Endüstri Mühendisliği Bölümü, Pamukkale Üniversitesi (2015-Devam Ediyor).
             100'den fazla araştırma önerisinde panelist ve dış hakem olarak görev yaptı.
           </li>
           <li>
             <strong>Erasmus+ Bölüm Koordinatörü</strong>,
-            Endüstri Mühendisliği Bölümü, Pamukkale University (2018-Devam Ediyor).
+            Endüstri Mühendisliği Bölümü, Pamukkale Üniversitesi (2018-Devam Ediyor).
             Erasmus+ hareketlilik programları, ders eşdeğerliği ve danışmanlık süreçlerini yönetti.
           </li>`,
   "service.awardsHeading": "Burslar ve Ödüller",
   "service.awardsList": `<li>Dünyanın En Etkili %2 Bilim İnsanı listesinde yer alma (Stanford University / Elsevier), 2021-2024.</li>
-          <li>Pamukkale University Yıllık Ödül Töreni Atıf Ödülü, 2019.</li>
-          <li>MESS, İtalya Metaheuristics Competition, Bronz Madalya, 2018.</li>
+          <li>Pamukkale Üniversitesi Yıllık Ödül Töreni Atıf Ödülü, 2019.</li>
+          <li>MESS Metasezgisel Yarışması, Bronz Madalya, İtalya, 2018.</li>
           <li>Yükseköğretim Kurulu (YÖK) tam burslu doktora bursu, 2008-2012.</li>
-          <li>Sakarya University, Yüksek Onur Derecesi ile Mezuniyet, 2005.</li>`,
+          <li>Sakarya Üniversitesi, Yüksek Onur Derecesiyle Mezuniyet, 2005.</li>`,
   "service.reviewHeading": "Editörlük ve Hakemlik Faaliyetleri",
   "service.elsevierLabel": "Elsevier Dergileri",
   "service.springerLabel": "Springer Dergileri",

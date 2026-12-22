@@ -10,6 +10,6 @@
     "check:all": "npm run build:check && npm run check:html && npm run check:links && npm run test:smoke"
   },
   "devDependencies": {
-    "@playwright/test": "^1.52.0"
+    "@playwright/test": "^1.66.1"
   }
 }

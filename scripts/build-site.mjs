@@ -13,9 +13,11 @@ const pages = [
   { file: "publications/index.html", activeNav: "publications" },
   { file: "teaching/index.html", activeNav: "teaching" },
   { file: "projects/index.html", activeNav: "projects" },
-  { file: "experience/index.html", activeNav: "experience" },
-  { file: "service/index.html", activeNav: "service" }
+  { file: "experience/index.html", activeNav: "cv", subnav: "experience" },
+  { file: "service/index.html", activeNav: "cv", subnav: "service" },
+  { file: "404.html", activeNav: null, noindex: true }
 ];
+pages.find((page) => page.file === "cv/index.html").subnav = "cv";
 
 const siteDataPath = path.join(rootDir, "data", "site-data.json");
 const papersPath = path.join(rootDir, "data", "papers.bib");
@@ -39,6 +41,7 @@ const sortedPublications = publications.sort((a, b) => {
 
 const publicationListHtml = renderPublicationList(sortedPublications);
 const researchSelectedHtml = renderResearchSelected(sortedPublications.slice(0, 6));
+const homeSelectedHtml = renderHomeSelected(sortedPublications.slice(0, 4));
 
 const changedFiles = [];
 
@@ -67,6 +70,37 @@ for (const page of pages) {
     "sidebar links"
   );
 
+  updated = replaceOrThrow(
+    updated,
+    /(?:\s*<!-- seo:start -->[\s\S]*?<!-- seo:end -->)?\s*<link rel="stylesheet" href="\/styles\.css" \/>/,
+    `\n${renderSeoBlock(page, updated)}\n    <link rel="stylesheet" href="/styles.css" />`,
+    page.file,
+    "stylesheet link"
+  );
+
+  if (page.subnav) {
+    const subnavHtml = renderSubnav(page.subnav);
+    updated = /<nav class="subnav"[\s\S]*?<\/nav>/.test(updated)
+      ? updated.replace(/<nav class="subnav"[\s\S]*?<\/nav>/, subnavHtml)
+      : replaceOrThrow(
+          updated,
+          /<article class="content">/,
+          `<article class="content">\n        ${subnavHtml}`,
+          page.file,
+          "content article"
+        );
+  }
+
+  if (page.file === "index.html") {
+    updated = replaceOrThrow(
+      updated,
+      /<ol class="pub-list home-pubs">[\s\S]*?<\/ol>/,
+      homeSelectedHtml,
+      page.file,
+      "home selected publications"
+    );
+  }
+
   if (page.file === "publications/index.html") {
     updated = replaceOrThrow(
       updated,
@@ -80,8 +114,8 @@ for (const page of pages) {
   if (page.file === "research/index.html") {
     updated = replaceOrThrow(
       updated,
-      /<h2[^>]*>Selected Journal Publications<\/h2>\s*<ol class="pub-list">[\s\S]*?<\/ol>/,
-      `<h2 data-i18n-key="research.selectedHeading">Selected Journal Publications</h2>\n${researchSelectedHtml}`,
+      /<h2[^>]*>Selected Publications<\/h2>\s*<ol class="pub-list">[\s\S]*?<\/ol>/,
+      `<h2 data-i18n-key="research.selectedHeading">Selected Publications</h2>\n${researchSelectedHtml}`,
       page.file,
       "selected publications block"
     );
@@ -92,6 +126,16 @@ for (const page of pages) {
     if (!checkMode) {
       fs.writeFileSync(absPath, updated, "utf8");
     }
+  }
+}
+
+const sitemapPath = path.join(rootDir, "sitemap.xml");
+const sitemapXml = renderSitemap();
+const currentSitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, "utf8") : "";
+if (currentSitemap !== sitemapXml) {
+  changedFiles.push("sitemap.xml");
+  if (!checkMode) {
+    fs.writeFileSync(sitemapPath, sitemapXml, "utf8");
   }
 }
 
@@ -115,7 +159,7 @@ function renderNav(activeNavKey) {
   const links = siteData.nav
     .map((item) => {
       const isActive = item.key === activeNavKey;
-      const activeClass = isActive ? ' class="is-active"' : "";
+      const activeClass = isActive ? ' class="is-active" aria-current="page"' : "";
       const en = escapeHtml(item.label.en);
       const tr = escapeHtml(item.label.tr);
       return `          <a${activeClass} href="${item.href}" data-i18n-en="${en}" data-i18n-tr="${tr}">${en}</a>`;
@@ -123,6 +167,77 @@ function renderNav(activeNavKey) {
     .join("\n");
 
   return `<nav class="top-nav" aria-label="Main navigation" data-i18n-key="shared.topNavAria" data-i18n-attr="aria-label">\n${links}\n        </nav>`;
+}
+
+function renderSubnav(activeKey) {
+  const links = siteData.cvSubnav
+    .map((item) => {
+      const isActive = item.key === activeKey;
+      const activeAttrs = isActive ? ' class="is-active" aria-current="page"' : "";
+      const en = escapeHtml(item.label.en);
+      const tr = escapeHtml(item.label.tr);
+      return `          <a${activeAttrs} href="${item.href}" data-i18n-en="${en}" data-i18n-tr="${tr}">${en}</a>`;
+    })
+    .join("\n");
+  return `<nav class="subnav" aria-label="CV sections" data-i18n-key="shared.cvSubnavAria" data-i18n-attr="aria-label">\n${links}\n        </nav>`;
+}
+
+function renderSeoBlock(page, html) {
+  const site = siteData.site;
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/);
+  const descriptionMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/);
+  const title = titleMatch ? titleMatch[1].trim() : site.name;
+  const description = descriptionMatch ? descriptionMatch[1].trim() : "";
+  const urlPath = pageUrlPath(page.file);
+  const lines = [
+    '<link rel="icon" href="/favicon.svg" type="image/svg+xml" />',
+    '<meta name="theme-color" content="#ffffff" />'
+  ];
+  if (page.noindex) {
+    lines.push('<meta name="robots" content="noindex" />');
+  } else {
+    lines.push(
+      `<link rel="canonical" href="${site.url}${urlPath}" />`,
+      '<meta property="og:type" content="website" />',
+      `<meta property="og:site_name" content="${escapeHtml(site.name)}" />`,
+      `<meta property="og:title" content="${title}" />`,
+      `<meta property="og:description" content="${description}" />`,
+      `<meta property="og:url" content="${site.url}${urlPath}" />`,
+      `<meta property="og:image" content="${site.url}${site.image}" />`,
+      '<meta name="twitter:card" content="summary" />'
+    );
+  }
+  return ["    <!-- seo:start -->", ...lines.map((line) => `    ${line}`), "    <!-- seo:end -->"].join("\n");
+}
+
+function pageUrlPath(file) {
+  return file === "index.html" ? "/" : `/${file.replace(/index\.html$/, "")}`;
+}
+
+function renderSitemap() {
+  const urls = pages
+    .filter((page) => !page.noindex)
+    .map((page) => `  <url><loc>${siteData.site.url}${pageUrlPath(page.file)}</loc></url>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+function renderHomeSelected(entries) {
+  const items = entries
+    .map((entry) => {
+      const title = escapeHtml(ensureSentence(entry.title));
+      const link = entry.doi
+        ? `<a href="https://doi.org/${escapeHtml(entry.doi)}" target="_blank" rel="noreferrer">${title}</a>`
+        : title;
+      return [
+        "          <li>",
+        `            ${link}`,
+        `            <span class="pub-meta">${escapeHtml(ensurePeriodEnding(entry.authorsText))} <em>${escapeHtml(entry.venue || "")}</em>, ${entry.year}.</span>`,
+        "          </li>"
+      ].join("\n");
+    })
+    .join("\n");
+  return `<ol class="pub-list home-pubs">\n${items}\n        </ol>`;
 }
 
 function renderSidebar() {

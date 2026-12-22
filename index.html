@@ -8,27 +8,59 @@
       name="description"
       content="Academic homepage of Can B. Kalayci, Professor of Operations Research and Artificial Intelligence."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- seo:start -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://cbkalayci.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Can B. Kalayci" />
+    <meta property="og:title" content="Can B. Kalayci, Ph.D." />
+    <meta property="og:description" content="Academic homepage of Can B. Kalayci, Professor of Operations Research and Artificial Intelligence." />
+    <meta property="og:url" content="https://cbkalayci.github.io/" />
+    <meta property="og:image" content="https://cbkalayci.github.io/assets/can-b-kalayci-photo.png" />
+    <meta name="twitter:card" content="summary" />
+    <!-- seo:end -->
     <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Can B. Kalayci",
+        "alternateName": "Can Berk Kalayci",
+        "honorificSuffix": "Ph.D.",
+        "jobTitle": "Professor of Operations Research and Artificial Intelligence",
+        "url": "https://cbkalayci.github.io/",
+        "image": "https://cbkalayci.github.io/assets/can-b-kalayci-photo.png",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Pamukkale University",
+          "url": "https://www.pau.edu.tr/"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Northeastern University" },
+          { "@type": "CollegeOrUniversity", "name": "Pamukkale University" },
+          { "@type": "CollegeOrUniversity", "name": "Sakarya University" }
+        ],
+        "sameAs": [
+          "https://orcid.org/0000-0003-2355-7015",
+          "https://scholar.google.com/citations?user=iHetZQAAAAJ",
+          "https://www.scopus.com/authid/detail.uri?authorId=54951330900",
+          "https://www.linkedin.com/in/cbkalayci"
+        ]
+      }
+    </script>
   </head>
   <body>
     <header class="masthead">
       <div class="masthead-inner">
         <a class="site-title" href="/">Can B. Kalayci</a>
         <nav class="top-nav" aria-label="Main navigation" data-i18n-key="shared.topNavAria" data-i18n-attr="aria-label">
-          <a class="is-active" href="/" data-i18n-en="Home" data-i18n-tr="Ana Sayfa">Home</a>
-          <a href="/cv/" data-i18n-en="CV" data-i18n-tr="CV">CV</a>
+          <a class="is-active" aria-current="page" href="/" data-i18n-en="Home" data-i18n-tr="Ana Sayfa">Home</a>
           <a href="/research/" data-i18n-en="Research" data-i18n-tr="Araştırma">Research</a>
           <a href="/publications/" data-i18n-en="Publications" data-i18n-tr="Yayınlar">Publications</a>
-          <a href="/teaching/" data-i18n-en="Teaching" data-i18n-tr="Eğitim">Teaching</a>
           <a href="/projects/" data-i18n-en="Projects" data-i18n-tr="Projeler">Projects</a>
-          <a href="/experience/" data-i18n-en="Experience" data-i18n-tr="Deneyim">Experience</a>
-          <a href="/service/" data-i18n-en="Service &amp; Awards" data-i18n-tr="Hizmet ve Ödüller">Service &amp; Awards</a>
+          <a href="/teaching/" data-i18n-en="Teaching" data-i18n-tr="Öğretim">Teaching</a>
+          <a href="/cv/" data-i18n-en="CV" data-i18n-tr="CV">CV</a>
         </nav>
       </div>
     </header>
@@ -42,7 +74,7 @@
           data-i18n-key="shared.photoAlt"
           data-i18n-attr="alt"
         />
-        <h2 class="name">Can B. Kalayci, Ph.D.</h2>
+        <h1 class="name">Can B. Kalayci, Ph.D.</h1>
         <p class="role" data-i18n-key="shared.role">Professor of Operations Research and Artificial Intelligence</p>
 
         <ul class="contact-list">
@@ -58,18 +90,6 @@
       </aside>
 
       <article class="content">
-        <h1>Can B. Kalayci, Ph.D.</h1>
-        <p class="subtitle" data-i18n-key="home.subtitle">Professor of Operations Research and Artificial Intelligence</p>
-
-        <p data-i18n-key="home.address" data-i18n-html="true">
-          Department of Industrial Engineering,
-          <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer">
-            Pamukkale University
-          </a>
-          <br />
-          Kinikli Campus, 20160 Denizli, Turkey
-        </p>
-
         <p data-i18n-key="home.bio1">
           I work on optimization and AI methodologies for complex decision systems,
           with a focus on routing, sustainable manufacturing, disassembly line balancing,
@@ -82,30 +102,33 @@
           applications.
         </p>
 
-        <h2 data-i18n-key="home.quickLinksHeading">Quick Links</h2>
-        <ul data-i18n-key="home.quickLinksList" data-i18n-html="true">
+        <p class="address" data-i18n-key="home.address" data-i18n-html="true">
+          Department of Industrial Engineering,
+          <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer">Pamukkale University</a>
+          <br />
+          Kinikli Campus, 20160 Denizli, Turkey
+        </p>
+
+        <h2 data-i18n-key="home.selectedHeading">Recent Publications</h2>
+        <ol class="pub-list home-pubs">
           <li>
-            <a href="/cv/">Curriculum Vitae (Web Version)</a>
+            <a href="https://doi.org/10.1007/s00500-025-10955-8" target="_blank" rel="noreferrer">An enhanced variable neighborhood search algorithm for rich multi-compartment vehicle routing problems.</a>
+            <span class="pub-meta">Polat, O., Kalayci, C.B., Topaloğlu, D. <em>Soft Computing</em>, 2026.</span>
           </li>
           <li>
-            <a href="/research/">Research interests and selected publications</a>
+            <a href="https://doi.org/10.1007/978-3-031-82949-9_9" target="_blank" rel="noreferrer">Application of Adapt-CMSA to the Electric Vehicle Routing Problem with Simultaneous Pickup and Deliveries.</a>
+            <span class="pub-meta">Akbay, Mehmet Anil, Blum, Christian, Kalayci, Can Berk. <em>Computer Aided Systems Theory – EUROCAST 2024 (Lecture Notes in Computer Science)</em>, 2025.</span>
           </li>
           <li>
-            <a href="/publications/">Complete publications list</a>
+            <a href="https://doi.org/10.1016/j.cie.2024.109898" target="_blank" rel="noreferrer">Advances in Partial Disassembly Line Balancing: A State-of-the-Art Review.</a>
+            <span class="pub-meta">Güler, E., Kalayci, C.B., Ali Ilgin, M., Özceylan, E., Güngör, A. <em>Computers and Industrial Engineering</em>, 2024.</span>
           </li>
           <li>
-            <a href="/teaching/">Teaching and supervision</a>
+            <a href="https://doi.org/10.1007/s10479-024-06295-9" target="_blank" rel="noreferrer">CMSA based on set covering models for packing and routing problems.</a>
+            <span class="pub-meta">Akbay, Mehmet Anil, Blum, Christian, Kalayci, Can Berk. <em>Annals of Operations Research</em>, 2024.</span>
           </li>
-          <li>
-            <a href="/projects/">Academic projects and applications</a>
-          </li>
-          <li>
-            <a href="/experience/">Academic and professional experience</a>
-          </li>
-          <li>
-            <a href="/service/">Academic service, editorial work, and awards</a>
-          </li>
-        </ul>
+        </ol>
+        <p class="more-link"><a href="/publications/" data-i18n-en="All publications →" data-i18n-tr="Tüm yayınlar →">All publications →</a></p>
       </article>
     </main>
 

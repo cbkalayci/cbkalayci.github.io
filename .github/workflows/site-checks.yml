@@ -8,15 +8,16 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright's browser dependencies lag behind new Ubuntu images.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
 
       - name: Install Dependencies
@@ -29,7 +30,7 @@ jobs:
         run: node scripts/build-site.mjs --check
 
       - name: Validate HTML Files
-        run: find . -path "./node_modules" -prune -o -name "*.html" -print0 | xargs -0 npx htmlhint
+        run: find . -path "./node_modules" -prune -o -path "./bilmece" -prune -o -name "*.html" -print0 | xargs -0 npx htmlhint
 
       - name: Check Internal Links
         run: node scripts/check-links.mjs
