@@ -49,71 +49,6 @@
       }
     }
   ],
-  "sidebar": [
-    {
-      "type": "text",
-      "label": {
-        "en": "Pamukkale University",
-        "tr": "Pamukkale Üniversitesi"
-      }
-    },
-    {
-      "type": "link",
-      "href": "mailto:cbkalayci@pau.edu.tr",
-      "label": {
-        "en": "Email",
-        "tr": "E-posta"
-      }
-    },
-    {
-      "type": "link",
-      "href": "https://www.pau.edu.tr/endustri/",
-      "label": {
-        "en": "Department Website",
-        "tr": "Bölüm Web Sitesi"
-      }
-    },
-    {
-      "type": "link",
-      "href": "https://www.pau.edu.tr/",
-      "label": {
-        "en": "University Website",
-        "tr": "Üniversite Web Sitesi"
-      }
-    },
-    {
-      "type": "link",
-      "href": "https://www.linkedin.com/in/cbkalayci",
-      "label": {
-        "en": "LinkedIn",
-        "tr": "LinkedIn"
-      }
-    },
-    {
-      "type": "link",
-      "href": "https://scholar.google.com/citations?user=iHetZQAAAAJ",
-      "label": {
-        "en": "Google Scholar",
-        "tr": "Google Scholar"
-      }
-    },
-    {
-      "type": "link",
-      "href": "https://orcid.org/0000-0003-2355-7015",
-      "label": {
-        "en": "ORCID",
-        "tr": "ORCID"
-      }
-    },
-    {
-      "type": "link",
-      "href": "https://www.scopus.com/authid/detail.uri?authorId=54951330900",
-      "label": {
-        "en": "Scopus",
-        "tr": "Scopus"
-      }
-    }
-  ],
   "cvSubnav": [
     {
       "key": "cv",
@@ -143,6 +78,33 @@
   "site": {
     "url": "https://cbkalayci.github.io",
     "name": "Can B. Kalayci",
-    "image": "/assets/can-b-kalayci-photo.png"
-  }
+    "image": "/assets/can-b-kalayci.jpg"
+  },
+  "contact": {
+    "mail": "mailto:cbkalayci@pau.edu.tr",
+    "department": "https://www.pau.edu.tr/endustri/",
+    "university": "https://www.pau.edu.tr/"
+  },
+  "profiles": [
+    {
+      "icon": "scholar",
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/citations?user=iHetZQAAAAJ"
+    },
+    {
+      "icon": "orcid",
+      "label": "ORCID",
+      "href": "https://orcid.org/0000-0003-2355-7015"
+    },
+    {
+      "icon": "scopus",
+      "label": "Scopus",
+      "href": "https://www.scopus.com/authid/detail.uri?authorId=54951330900"
+    },
+    {
+      "icon": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/cbkalayci"
+    }
+  ]
 }

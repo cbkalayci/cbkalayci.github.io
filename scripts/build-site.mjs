@@ -39,10 +39,6 @@ const sortedPublications = publications.sort((a, b) => {
   return a.title.localeCompare(b.title, "en");
 });
 
-const publicationListHtml = renderPublicationList(sortedPublications);
-const researchSelectedHtml = renderResearchSelected(sortedPublications.slice(0, 6));
-const homeSelectedHtml = renderHomeSelected(sortedPublications.slice(0, 4));
-
 const changedFiles = [];
 
 for (const page of pages) {
@@ -54,21 +50,11 @@ for (const page of pages) {
   const original = fs.readFileSync(absPath, "utf8");
   let updated = original;
 
-  updated = replaceOrThrow(
-    updated,
-    /<nav class="top-nav"[^>]*>[\s\S]*?<\/nav>/,
-    renderNav(page.activeNav),
-    page.file,
-    "top navigation"
-  );
-
-  updated = replaceOrThrow(
-    updated,
-    /<ul class="contact-list">[\s\S]*?<\/ul>/,
-    renderSidebar(),
-    page.file,
-    "sidebar links"
-  );
+  const home = page.activeNav === "home";
+  updated = replaceOrThrow(updated, /<header class="masthead"[^>]*>[\s\S]*?<\/header>/,
+    renderHeader(page.activeNav), page.file, "header");
+  updated = replaceOrThrow(updated, /<footer class="footer">[\s\S]*?<\/footer>/,
+    renderFooter(home), page.file, "footer");
 
   updated = replaceOrThrow(
     updated,
@@ -91,34 +77,33 @@ for (const page of pages) {
         );
   }
 
-  if (page.file === "index.html") {
-    updated = replaceOrThrow(
-      updated,
-      /<ol class="pub-list home-pubs">[\s\S]*?<\/ol>/,
-      homeSelectedHtml,
-      page.file,
-      "home selected publications"
-    );
+  if (home) {
+    updated = replaceOrThrow(updated, /<div class="affiliation">[\s\S]*?<\/div>/,
+      affiliation(), page.file, "affiliation");
+    updated = replaceOrThrow(updated, /<div class="actions">[\s\S]*?<\/div>/,
+      `<div class="actions">
+              ${emailLink()}
+              <a class="cv-link" href="/cv/">${icon("cv")}${bilingual("Curriculum Vitae", "Özgeçmiş")}</a>
+            </div>`, page.file, "profile actions");
+    updated = replaceOrThrow(updated, /<ul class="profiles">[\s\S]*?<\/ul>/,
+      profiles(), page.file, "profiles");
+    updated = replaceOrThrow(updated, /<a class="more"[^>]*>[\s\S]*?<\/a>/,
+      allPublicationsLink(), page.file, "publications link");
+    updated = replaceOrThrow(updated, /<ol class="pub-list home-pubs">[\s\S]*?<\/ol>/,
+      renderPublicationList(sortedPublications.slice(0, 4), "home"), page.file, "recent papers");
   }
 
-  if (page.file === "publications/index.html") {
-    updated = replaceOrThrow(
-      updated,
-      /<ol class="pub-list">[\s\S]*?<\/ol>/,
-      publicationListHtml,
-      page.file,
-      "publication list"
-    );
+  if (page.activeNav === "publications") {
+    updated = replaceOrThrow(updated, /<p id="pub-count" aria-live="polite">.*?<\/p>/,
+      `<p id="pub-count" aria-live="polite">${sortedPublications.length} publications</p>`,
+      page.file, "publication count");
+    updated = replaceOrThrow(updated, /<ol class="pub-list">[\s\S]*?<\/ol>/,
+      renderPublicationList(sortedPublications, "archive"), page.file, "publication list");
   }
 
-  if (page.file === "research/index.html") {
-    updated = replaceOrThrow(
-      updated,
-      /<h2[^>]*>Selected Publications<\/h2>\s*<ol class="pub-list">[\s\S]*?<\/ol>/,
-      `<h2 data-i18n-key="research.selectedHeading">Selected Publications</h2>\n${researchSelectedHtml}`,
-      page.file,
-      "selected publications block"
-    );
+  if (page.activeNav === "research") {
+    updated = replaceOrThrow(updated, /<ol class="pub-list">[\s\S]*?<\/ol>/,
+      renderPublicationList(sortedPublications.slice(0, 6), "research"), page.file, "research papers");
   }
 
   if (updated !== original) {
@@ -166,7 +151,7 @@ function renderNav(activeNavKey) {
     })
     .join("\n");
 
-  return `<nav class="top-nav" aria-label="Main navigation" data-i18n-key="shared.topNavAria" data-i18n-attr="aria-label">\n${links}\n        </nav>`;
+  return `<nav class="top-nav" id="nav" aria-label="Main navigation" data-i18n-key="shared.topNavAria" data-i18n-attr="aria-label">\n${links}\n        </nav>`;
 }
 
 function renderSubnav(activeKey) {
@@ -222,84 +207,118 @@ function renderSitemap() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-function renderHomeSelected(entries) {
-  const items = entries
-    .map((entry) => {
-      const title = escapeHtml(ensureSentence(entry.title));
-      const link = entry.doi
-        ? `<a href="https://doi.org/${escapeHtml(entry.doi)}" target="_blank" rel="noreferrer">${title}</a>`
-        : title;
-      return [
-        "          <li>",
-        `            ${link}`,
-        `            <span class="pub-meta">${escapeHtml(ensurePeriodEnding(entry.authorsText))} <em>${escapeHtml(entry.venue || "")}</em>, ${entry.year}.</span>`,
-        "          </li>"
-      ].join("\n");
-    })
-    .join("\n");
-  return `<ol class="pub-list home-pubs">\n${items}\n        </ol>`;
+function icon(id) {
+  return `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#${id}"></use></svg>`;
 }
 
-function renderSidebar() {
-  const lines = siteData.sidebar.map((item) => {
-    const en = escapeHtml(item.label.en);
-    const tr = escapeHtml(item.label.tr);
-    if (item.type === "text") {
-      return `          <li><span data-i18n-en="${en}" data-i18n-tr="${tr}">${en}</span></li>`;
-    }
-    if (item.href.startsWith("mailto:")) {
-      return `          <li><a href="${item.href}" data-i18n-en="${en}" data-i18n-tr="${tr}">${en}</a></li>`;
-    }
-    return `          <li><a href="${item.href}" target="_blank" rel="noreferrer" data-i18n-en="${en}" data-i18n-tr="${tr}">${en}</a></li>`;
+function bilingual(en, tr) {
+  return `<span data-i18n-en="${escapeHtml(en)}" data-i18n-tr="${escapeHtml(tr)}">${escapeHtml(en)}</span>`;
+}
+
+function renderHeader(activeNavKey) {
+  return `<header class="masthead" id="top">
+      <a class="skip" href="#main">${bilingual("Skip to content", "İçeriğe geç")}</a>
+      <div class="wrap masthead-inner">
+        <a class="site-title" href="/"><img alt="" src="/favicon.svg" width="35" height="35" />${escapeHtml(siteData.site.name)}</a>
+        ${renderNav(activeNavKey)}
+        <div class="lang-switch" hidden role="group" aria-label="Language">
+          ${icon("globe")}
+          <button type="button" class="lang-btn" data-lang="en" lang="en">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="tr" lang="tr">TR</button>
+        </div>
+        <button type="button" class="menu-toggle" aria-controls="nav" aria-expanded="false" hidden>
+          ${icon("menu")}${icon("close")}<span class="sr-only">${bilingual("Menu", "Menü")}</span>
+        </button>
+      </div>
+    </header>`;
+}
+
+function affiliation() {
+  const { university, department } = siteData.contact;
+  return `<div class="affiliation">
+              ${icon("building")}
+              <a href="${university}" target="_blank" rel="noreferrer">${bilingual("Pamukkale University", "Pamukkale Üniversitesi")}</a>
+              <span class="dot" aria-hidden="true"></span>
+              <a href="${department}" target="_blank" rel="noreferrer">${bilingual("Industrial Engineering", "Endüstri Mühendisliği")}</a>
+            </div>`;
+}
+
+function profiles() {
+  const links = siteData.profiles.map(({ href, icon: id, label }) =>
+    `              <li><a href="${escapeHtml(href)}" target="_blank" rel="noreferrer">${icon(id)}${escapeHtml(label)}</a></li>`
+  );
+  return `<ul class="profiles">\n${links.join("\n")}\n            </ul>`;
+}
+
+function emailLink() {
+  const mail = escapeHtml(siteData.contact.mail);
+  return `<a class="email" href="${mail}">${icon("mail")}${mail.replace("mailto:", "")}</a>`;
+}
+
+function renderFooter(home) {
+  return `<footer class="footer">
+      <div class="wrap">
+        ${home ? "" : `<div class="contact-list">
+          <div>${affiliation()}${emailLink()}</div>
+          ${profiles()}
+        </div>
+        `}<div class="footline">
+          <span>&copy; <span data-year></span> ${escapeHtml(siteData.site.name)}</span>
+          ${bilingual("Kınıklı Campus, 20160 Denizli, Türkiye", "Kınıklı Kampüsü, 20160 Denizli, Türkiye")}
+          <a href="#top">${bilingual("Back to top", "Başa dön")} ${icon("up")}</a>
+        </div>
+      </div>
+    </footer>`;
+}
+
+function allPublicationsLink() {
+  const total = sortedPublications.length;
+  return `<a class="more" href="/publications/">${bilingual(`All publications (${total})`, `Tüm yayınlar (${total})`)}${icon("arrow")}</a>`;
+}
+
+function authorLine(names) {
+  return names.map((name) => {
+    // Display given names first while keeping the citation in BibTeX order.
+    const [family, given, suffix] = name.split(/,\s*/);
+    const author = escapeHtml(given && !suffix
+      ? `${given.replace(/\.(?=[A-Z])/g, ". ")} ${family}`
+      : name);
+    return /\bKalayc[iı],/i.test(name) ? `<strong>${author}</strong>` : author;
+  }).join(", ");
+}
+
+function bibDownload(entry) {
+  // Map the BibLaTeX fields used in papers.bib to standard BibTeX for export.
+  const bib = entry.source
+    .replace(/^(\s*)date\s*=/mi, "$1year =")
+    .replace(/^(\s*)journaltitle\s*=/mi, "$1journal =")
+    .replace(/^(\s*)eventtitle\s*=/mi, "$1booktitle =");
+  const data = encodeURIComponent(bib + "\n");
+  return `<a class="bib" href="data:application/x-bibtex;charset=utf-8,${data}" download="${escapeHtml(entry.key)}.bib" aria-describedby="paper-${escapeHtml(entry.key)}">${icon("download")}BibTeX</a>`;
+}
+
+function renderPublicationList(entries, section) {
+  const home = section === "home";
+  const full = section === "archive";
+  const items = entries.map((entry) => {
+    const title = escapeHtml(entry.title);
+    const key = escapeHtml(entry.key);
+    const doi = escapeHtml(entry.doi);
+    const linkAttrs = doi ? `href="https://doi.org/${doi}" target="_blank" rel="noreferrer"` : "";
+    const titleMarkup = doi ? `<a ${linkAttrs}>${title}</a>` : title;
+    const doiLink = doi ? `<a class="doi" ${linkAttrs} aria-describedby="paper-${key}">DOI ${icon("external")}</a>` : "";
+    return `          <li data-year="${entry.year}" data-doi="${doi}">
+            <span class="year">${entry.year}</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-${key}">${titleMarkup}</div>
+              <div class="byline">${authorLine(entry.authors)}</div>
+              <em class="venue">${escapeHtml(entry.venue)}</em>
+            </div>
+            <div class="paper-links">${doiLink}${full ? bibDownload(entry) : ""}</div>
+          </li>`;
   });
-  return `<ul class="contact-list">\n${lines.join("\n")}\n        </ul>`;
-}
-
-function renderPublicationList(entries) {
-  const items = entries
-    .map((entry) => {
-      const title = ensureSentence(entry.title);
-      const authors = escapeHtml(entry.authorsText);
-      const venue = escapeHtml(entry.venue || "");
-      const year = entry.year ? `${entry.year}` : "";
-      const searchText = [entry.title, entry.authorsText, entry.venue, entry.year]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      const doi = entry.doi
-        ? ` <a href="https://doi.org/${escapeHtml(entry.doi)}" target="_blank" rel="noreferrer">[DOI]</a>`
-        : "";
-
-      return [
-        `          <li data-year="${escapeHtml(year)}" data-search="${escapeHtml(searchText)}">`,
-        `            <strong>${escapeHtml(title)}</strong>`,
-        `            ${escapeHtml(ensurePeriodEnding(entry.authorsText))}`,
-        `            <em>${venue}</em>${year ? `, ${year}.` : "."}${doi}`,
-        "          </li>"
-      ].join("\n");
-    })
-    .join("\n");
-
-  return `<ol class="pub-list">\n${items}\n        </ol>`;
-}
-
-function renderResearchSelected(entries) {
-  const items = entries
-    .map((entry) => {
-      const doi = entry.doi
-        ? ` <a href="https://doi.org/${escapeHtml(entry.doi)}" target="_blank" rel="noreferrer">[DOI]</a>`
-        : "";
-      return [
-        "          <li>",
-        `            ${escapeHtml(entry.authorsText)} (${entry.year}).`,
-        `            <em>${escapeHtml(ensureSentence(entry.title))}</em>`,
-        `            ${escapeHtml(entry.venue || "")}.${doi}`,
-        "          </li>"
-      ].join("\n");
-    })
-    .join("\n");
-
-  return `        <ol class="pub-list">\n${items}\n        </ol>`;
+  return `<ol class="pub-list${home ? " home-pubs" : ""}">\n${items.join("\n")}\n        </ol>`;
 }
 
 function parseBibTex(rawText) {
@@ -324,7 +343,7 @@ function parseBibTex(rawText) {
       fields.booktitle ||
       "";
     const doi = (fields.doi || "").replace(/^https?:\/\/doi\.org\//i, "");
-    const authorsText = formatAuthors(fields.author || "");
+    const authors = splitTopLevelAuthors(fields.author || "").filter(Boolean);
 
     if (!title) {
       return;
@@ -335,18 +354,13 @@ function parseBibTex(rawText) {
       venue,
       year,
       doi,
-      authorsText
+      authors,
+      key: headerMatch[2].trim(),
+      source: rawEntry
     });
   });
 
   return entries;
-}
-
-function formatAuthors(authorField) {
-  return splitTopLevelAuthors(authorField)
-    .map((name) => cleanLatex(name))
-    .filter(Boolean)
-    .join(", ");
 }
 
 function splitBibEntries(rawText) {
@@ -539,22 +553,6 @@ function extractYear(raw) {
   return match ? Number(match[0]) : 0;
 }
 
-function ensureSentence(text) {
-  const trimmed = text.trim();
-  if (!trimmed) {
-    return "";
-  }
-  return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
-}
-
-function ensurePeriodEnding(text) {
-  const trimmed = text.trim();
-  if (!trimmed) {
-    return "";
-  }
-  return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
-}
-
 function stripWrappers(value) {
   let current = value.trim();
   let changed = true;
@@ -586,7 +584,7 @@ function cleanLatex(text) {
     [/\\%/g, "%"],
     [/\\_/g, "_"],
     [/\\~/g, " "],
-    [/\\i/g, "i"],
+    [/\\i/g, "ı"],
     [/\\'{?c}?/g, "c"],
     [/\\'{?C}?/g, "C"],
     [/\\'{?o}?/g, "o"],
@@ -640,5 +638,5 @@ function replaceOrThrow(content, regex, replacement, file, sectionName) {
   if (!regex.test(content)) {
     throw new Error(`Could not find ${sectionName} in ${file}`);
   }
-  return content.replace(regex, replacement);
+  return content.replace(regex, () => replacement);
 }

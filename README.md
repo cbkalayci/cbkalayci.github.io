@@ -1,74 +1,46 @@
 # cbkalayci.github.io
 
-Static GitHub Pages site for `cbkalayci.github.io`.
+Can B. Kalayci’s bilingual academic website. GitHub Pages serves the checked-in HTML directly. All fonts, illustrations, icons and photos are local. No production dependencies or third-party scripts are required.
 
-## Structure
+## Preview
 
-- `index.html`: home page
-- `cv/index.html`: CV overview page; Projects, Experience and Service sit under CV with a shared sub-navigation
-- `research/index.html`: research and publications page
-- `publications/index.html`: complete publication list
-- `teaching/index.html`: teaching and supervision page
-- `projects/index.html`: funded research projects page
-- `experience/index.html`: academic and professional experience page
-- `service/index.html`: service, editorial activity, and awards page
-- `data/site-data.json`: single source for navigation, CV sub-navigation, sidebar links and site URL
-- `404.html`, `favicon.svg`, `robots.txt`, `sitemap.xml` (generated)
-- `data/papers.bib`: publication source used for generated publication blocks
-- `scripts/build-site.mjs`: syncs shared nav/sidebar/sub-nav, SEO meta tags, home and publication lists, and `sitemap.xml`
-- `scripts/check-links.mjs`: local link checker (`href` + `src`), with optional external URL checks
-- `.github/workflows/site-checks.yml`: automated HTML/link/build checks
-- `styles.css`: shared minimalist layout and typography
-- `script.js`: footer year, key-based TR/EN toggle, and publication filters
-- `tests/smoke.spec.js`: Playwright smoke tests (language toggle, filters, shared sidebar)
-- `assets/can-b-kalayci-photo.png`: portrait copied from the uploaded Overleaf source
+Run the following from the repository root, then visit <http://127.0.0.1:4173/>.
 
-## Generation
-
-```bash
-cd /Users/cbkalayci/Library/CloudStorage/Dropbox/myResearch/myCV/myWebSite/cbkalayci.github.io
-node scripts/build-site.mjs
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-To verify generated files are in sync:
+## Edit
 
-```bash
+- Edit the English profile in `index.html` and the Turkish text in `script.js`. Each section has its own `index.html` file.
+- Edit shared navigation, contact addresses, profile URLs and site metadata in `data/site-data.json`. The CV, experience and service pages share a second navigation bar.
+- Add publications to `data/papers.bib` using a unique citation key. Use `year` or a four-digit `date`, and a bare DOI where available. Separate authors with `and`.
+- Run `node scripts/build-site.mjs` after edits. It synchronizes shared markup, metadata, the sitemap, the four latest publications on the home page, six on the research page, and the archive with individual BibTeX downloads. Entries are sorted by year, then alphabetically by title.
+- The two 2023 entries for the Pamukkale University Journal of Engineering Sciences follow the publisher's [review article](https://doi.org/10.5505/pajes.2023.49769) and [fleet routing article](https://doi.org/10.5505/pajes.2023.50280).
+- The English site is the default. The language switch stores the visitor's selection locally when supported. The site remains readable with JavaScript disabled.
+
+## Check
+
+Use Node.js 22 or later. Run the first two checks without installing any packages.
+
+```sh
 node scripts/build-site.mjs --check
 node scripts/check-links.mjs
-npx playwright test
-```
-
-Optional external URL health checks:
-
-```bash
-node scripts/check-links.mjs --check-external
-```
-
-Run the complete local check suite:
-
-```bash
-npm install
+npm ci
+npx playwright install chromium
 npm run check:all
 ```
 
-## Local preview
+External URL checks are optional and depend on the publishers' responses.
 
-```bash
-cd /Users/cbkalayci/Library/CloudStorage/Dropbox/myResearch/myCV/myWebSite/cbkalayci.github.io
-python3 -m http.server 4173
+```sh
+node scripts/check-links.mjs --check-external
 ```
 
-Then open `http://localhost:4173`.
+## Deployment
 
-## Publishing to GitHub Pages
+Review the generated HTML alongside the sources. GitHub Pages uses the root of the public repository. Keep `.nojekyll` in place. The workflow in `.github/workflows/site-checks.yml` validates pushes and pull requests.
 
-For a user site, the repository name must be exactly `cbkalayci.github.io`.
+## Assets
 
-```bash
-cd /Users/cbkalayci/Library/CloudStorage/Dropbox/myResearch/myCV/myWebSite/cbkalayci.github.io
-git add .
-git commit -m "Update site"
-git push -u origin main
-```
-
-Once pushed, GitHub Pages serves the site from the repository root automatically for a user site.
+The profile uses `assets/can-b-kalayci.jpg`. The older photo URL is retained for existing links. Inter and Source Serif 4 are distributed under the SIL Open Font License. See `assets/fonts/` for the licenses.

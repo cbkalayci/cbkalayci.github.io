@@ -14,7 +14,7 @@ const pageHeadTranslations = {
     },
     tr: {
       title: "Can B. Kalayci, Ph.D.",
-      description: "Yöneylem Araştırması ve Yapay Zeka Profesörü Can B. Kalayci'nin akademik web sitesi."
+      description: "Yöneylem Araştırması ve Yapay Zekâ Profesörü Can B. Kalayci'nin akademik web sitesi."
     }
   },
   "/cv/": {
@@ -40,11 +40,11 @@ const pageHeadTranslations = {
   "/publications/": {
     en: {
       title: "Publications | Can B. Kalayci",
-      description: "Complete publications list of Can B. Kalayci."
+      description: "Search publications by Can B. Kalayci by topic, author, year or DOI and download BibTeX citations."
     },
     tr: {
       title: "Yayınlar | Can B. Kalayci",
-      description: "Can B. Kalayci'nin tam yayın listesi."
+      description: "Can B. Kalayci’nin yayınlarını konu, yazar, yıl veya DOI ile arayın ve BibTeX kayıtlarını indirin."
     }
   },
   "/teaching/": {
@@ -100,16 +100,11 @@ const pageHeadTranslations = {
 };
 
 const trKeyTranslations = {
-  "shared.role": "Yöneylem Araştırması ve Yapay Zeka Profesörü",
+  "shared.role": "Yöneylem Araştırması ve Yapay Zekâ Profesörü",
   "shared.photoAlt": "Can B. Kalayci portresi",
   "shared.topNavAria": "Ana gezinme",
   "shared.cvSubnavAria": "Özgeçmiş bölümleri",
-  "home.address": `Endüstri Mühendisliği Bölümü,
-          <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer">Pamukkale Üniversitesi</a>
-          <br />
-          Kınıklı Kampüsü, 20160 Denizli, Türkiye`,
-  "home.bio1": "Karmaşık karar sistemleri için optimizasyon ve yapay zeka yöntemleri üzerine çalışıyorum; özellikle rotalama, sürdürülebilir üretim, söküm hattı dengeleme ve kombinatoryal optimizasyona odaklanıyorum.",
-  "home.bio2": "Güncel çalışmalarım hibrit metasezgiselleri, makine öğrenmesi destekli optimizasyonu ve endüstri mühendisliği uygulamaları için sürdürülebilirlik odaklı modellemeyi kapsamaktadır.",
+  "home.bio": "Araç rotalama ve söküm hattı dengeleme problemleri için algoritmalar geliştiriyorum. Sürdürülebilir lojistik ve üretim üzerine çalışmalarımda kombinatoryal optimizasyon ve makine öğrenmesinden yararlanıyorum.",
   "home.selectedHeading": "Son Yayınlar",
   "notFound.title": "Sayfa bulunamadı",
   "notFound.text": `Aradığınız sayfa bulunamadı. <a href="/">Ana sayfaya</a> dönebilirsiniz.`,
@@ -117,7 +112,7 @@ const trKeyTranslations = {
   "cv.subtitle": "Kapsamlı akademik profil",
   "cv.researchHeading": "Araştırma Alanları",
   "cv.researchList": `<li>
-            <strong>Optimizasyon ve Yapay Zeka Algoritmalarının Tasarımı ve Analizi:</strong>
+            <strong>Optimizasyon ve Yapay Zekâ Algoritmalarının Tasarımı ve Analizi:</strong>
             metasezgiseller, makine öğrenmesi destekli optimizasyon ve hibrit yöntemler.
           </li>
           <li>
@@ -182,7 +177,7 @@ const trKeyTranslations = {
   "publications.filtersAria": "Yayın filtreleri",
   "teaching.title": "Öğretim",
   "teaching.coursesHeading": "Dersler",
-  "teaching.coursesList": `<li>ENM 543 - Endüstri Mühendisliğinde Yapay Zeka Yöntemleri</li>
+  "teaching.coursesList": `<li>ENM 543 - Endüstri Mühendisliğinde Yapay Zekâ Yöntemleri</li>
           <li>IENG 435 - Problem Çözmede Sezgisel Yöntemler</li>
           <li>CENG 280 - Programlamanın Temelleri ve Algoritma Tasarımı</li>
           <li>CENG 191 - Programlamaya Giriş</li>
@@ -313,40 +308,60 @@ const trKeyTranslations = {
   "service.emeraldLabel": "Emerald Dergileri"
 };
 
+initMenu();
 initLanguageToggle();
 initPublicationFilters();
 
+function initMenu() {
+  const header = document.querySelector(".masthead");
+  const toggle = header.querySelector(".menu-toggle");
+  toggle.hidden = false;
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    header.classList.toggle("is-open", open);
+  };
+  toggle.addEventListener("click", () => {
+    const open = !header.classList.contains("is-open");
+    setOpen(open);
+    if (open) header.querySelector(".top-nav a").focus();
+  });
+  header.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  header.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!header.contains(event.target)) setOpen(false);
+  });
+  matchMedia("(max-width: 920px)").addEventListener("change", () => setOpen(false));
+}
+
 function initLanguageToggle() {
-  const mastheadInner = document.querySelector(".masthead-inner");
-  if (!mastheadInner) {
-    return;
-  }
-
   captureDefaultKeyContent();
-
-  let lang = localStorage.getItem(I18N_STORAGE_KEY);
-  if (!SUPPORTED_LANGS.includes(lang)) {
-    lang = "en";
+  const switchNode = document.querySelector(".lang-switch");
+  switchNode.hidden = false;
+  let lang;
+  try {
+    lang = localStorage.getItem(I18N_STORAGE_KEY);
+  } catch {
+    // Browsers that block storage can still switch languages on this page.
   }
-
-  const switchNode = document.createElement("div");
-  switchNode.className = "lang-switch";
-  switchNode.setAttribute("aria-label", "Language switch");
-  switchNode.innerHTML = `
-    <button type="button" class="lang-btn" data-lang="en">EN</button>
-    <button type="button" class="lang-btn" data-lang="tr">TR</button>
-  `;
-  mastheadInner.appendChild(switchNode);
-
   switchNode.querySelectorAll(".lang-btn").forEach((button) => {
     button.addEventListener("click", () => {
       const selected = button.dataset.lang;
       applyLanguage(selected, switchNode);
-      localStorage.setItem(I18N_STORAGE_KEY, selected);
+      try {
+        localStorage.setItem(I18N_STORAGE_KEY, selected);
+      } catch {
+        // Keep the in-page selection.
+      }
     });
   });
-
-  applyLanguage(lang, switchNode);
+  applyLanguage(SUPPORTED_LANGS.includes(lang) ? lang : "en", switchNode);
 }
 
 function captureDefaultKeyContent() {
@@ -387,7 +402,7 @@ function applyLanguage(lang, switchNode) {
   document.documentElement.lang = lang;
 
   switchNode.querySelectorAll(".lang-btn").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.lang === lang);
+    button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
   });
   switchNode.setAttribute("aria-label", lang === "tr" ? "Dil seçimi" : "Language switch");
 
@@ -398,7 +413,9 @@ function applyLanguage(lang, switchNode) {
     node.textContent = translated;
   });
 
-  const path = normalizePath(window.location.pathname);
+  const path = document.querySelector('[data-i18n-key="notFound.title"]')
+    ? "/404.html/"
+    : normalizePath(window.location.pathname);
   applyHeadTranslations(path, lang);
   applyPublicationUiTranslations(lang);
 }
@@ -434,83 +451,59 @@ function applyHeadTranslations(path, lang) {
 }
 
 function applyPublicationUiTranslations(lang) {
-  const searchInput = document.getElementById("pub-search");
-  if (searchInput) {
-    searchInput.placeholder = lang === "tr" ? "Başlık, yazar, dergi" : "Title, author, journal";
-    updatePubCountLabel(lang);
-  }
-  updatePublicationSubtitle(lang);
+  const input = document.getElementById("pub-search");
+  if (!input) return;
+  input.placeholder = lang === "tr" ? "Başlık, yazar, dergi veya DOI" : "Title, author, journal or DOI";
+  updatePubCountLabel(lang);
+}
+
+function normalizeSearch(value) {
+  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i").replace(/\s+/g, " ").trim();
 }
 
 function initPublicationFilters() {
-  const list = document.querySelector(".pub-list");
-  const searchInput = document.getElementById("pub-search");
-  const yearSelect = document.getElementById("pub-year-filter");
-  if (!list || !searchInput || !yearSelect) {
-    return;
-  }
+  const input = document.getElementById("pub-search");
+  if (!input) return;
+  document.querySelector(".pub-tools").hidden = false;
+  const select = document.getElementById("pub-year-filter");
+  const clear = document.getElementById("clear");
+  const papers = Array.from(document.querySelectorAll(".pub-list > li"), (item) => ({
+    item,
+    text: normalizeSearch([item.dataset.year, item.querySelector(".paper").textContent,
+      item.dataset.doi && "https://doi.org/" + item.dataset.doi].join(" "))
+  }));
 
-  const items = Array.from(list.querySelectorAll("li"));
-  const years = Array.from(
-    new Set(
-      items
-        .map((item) => item.dataset.year)
-        .filter((year) => year && year !== "0")
-    )
-  ).sort((a, b) => Number(b) - Number(a));
+  const years = new Set(papers.map(({ item }) => item.dataset.year));
+  years.forEach((year) => select.add(new Option(year, year)));
 
-  years.forEach((year) => {
-    const option = document.createElement("option");
-    option.value = year;
-    option.textContent = year;
-    yearSelect.appendChild(option);
-  });
-
-  const runFilter = () => {
-    const query = searchInput.value.trim().toLowerCase();
-    const selectedYear = yearSelect.value;
-
-    items.forEach((item) => {
-      const haystack = (item.dataset.search || item.textContent).toLowerCase();
-      const year = item.dataset.year || "";
-
-      const matchQuery = !query || haystack.includes(query);
-      const matchYear = selectedYear === "all" || year === selectedYear;
-      item.hidden = !(matchQuery && matchYear);
+  const filter = () => {
+    const query = normalizeSearch(input.value);
+    papers.forEach(({ item, text }) => {
+      const yearMatch = select.value === "all" || select.value === item.dataset.year;
+      item.hidden = !yearMatch || !text.includes(query);
     });
-
-    updatePubCountLabel(document.documentElement.lang || "en");
+    clear.hidden = !input.value && select.value === "all";
+    updatePubCountLabel(document.documentElement.lang);
   };
-
-  searchInput.addEventListener("input", runFilter);
-  yearSelect.addEventListener("change", runFilter);
-
-  runFilter();
+  input.addEventListener("input", filter);
+  select.addEventListener("change", filter);
+  clear.addEventListener("click", () => {
+    input.value = "";
+    select.value = "all";
+    filter();
+    input.focus();
+  });
+  filter();
 }
 
 function updatePubCountLabel(lang) {
-  const list = document.querySelector(".pub-list");
-  const counter = document.getElementById("pub-count");
-  if (!list || !counter) {
-    return;
-  }
-  const allItems = Array.from(list.querySelectorAll("li"));
-  const visibleItems = allItems.filter((item) => !item.hidden).length;
-  counter.textContent =
-    lang === "tr"
-      ? `${visibleItems} / ${allItems.length} yayın gösteriliyor`
-      : `Showing ${visibleItems} of ${allItems.length} publications`;
-}
-
-function updatePublicationSubtitle(lang) {
-  const list = document.querySelector(".pub-list");
-  const subtitle = document.querySelector("article.content .subtitle");
-  if (!list || !subtitle) {
-    return;
-  }
-  const total = list.querySelectorAll("li").length;
-  subtitle.textContent =
-    lang === "tr" ? `Tam liste (${total} kayıt)` : `Complete list (${total} records)`;
+  const all = document.querySelectorAll(".pub-list > li").length;
+  const shown = document.querySelectorAll(".pub-list > li:not([hidden])").length;
+  const count = shown === all ? all : `${shown} / ${all}`;
+  document.getElementById("pub-count").textContent = lang === "tr"
+    ? `${count} yayın` : `${count} publications`;
+  document.getElementById("no-results").hidden = shown > 0;
 }
 
 function normalizePath(pathname) {

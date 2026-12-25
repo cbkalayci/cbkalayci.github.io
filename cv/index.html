@@ -17,16 +17,17 @@
     <meta property="og:title" content="CV | Can B. Kalayci" />
     <meta property="og:description" content="Curriculum vitae overview of Can B. Kalayci with links to dedicated sections." />
     <meta property="og:url" content="https://cbkalayci.github.io/cv/" />
-    <meta property="og:image" content="https://cbkalayci.github.io/assets/can-b-kalayci-photo.png" />
+    <meta property="og:image" content="https://cbkalayci.github.io/assets/can-b-kalayci.jpg" />
     <meta name="twitter:card" content="summary" />
     <!-- seo:end -->
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="masthead">
-      <div class="masthead-inner">
-        <a class="site-title" href="/">Can B. Kalayci</a>
-        <nav class="top-nav" aria-label="Main navigation" data-i18n-key="shared.topNavAria" data-i18n-attr="aria-label">
+    <header class="masthead" id="top">
+      <a class="skip" href="#main"><span data-i18n-en="Skip to content" data-i18n-tr="İçeriğe geç">Skip to content</span></a>
+      <div class="wrap masthead-inner">
+        <a class="site-title" href="/"><img alt="" src="/favicon.svg" width="35" height="35" />Can B. Kalayci</a>
+        <nav class="top-nav" id="nav" aria-label="Main navigation" data-i18n-key="shared.topNavAria" data-i18n-attr="aria-label">
           <a href="/" data-i18n-en="Home" data-i18n-tr="Ana Sayfa">Home</a>
           <a href="/research/" data-i18n-en="Research" data-i18n-tr="Araştırma">Research</a>
           <a href="/publications/" data-i18n-en="Publications" data-i18n-tr="Yayınlar">Publications</a>
@@ -34,33 +35,19 @@
           <a href="/teaching/" data-i18n-en="Teaching" data-i18n-tr="Öğretim">Teaching</a>
           <a class="is-active" aria-current="page" href="/cv/" data-i18n-en="CV" data-i18n-tr="CV">CV</a>
         </nav>
+        <div class="lang-switch" hidden role="group" aria-label="Language">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#globe"></use></svg>
+          <button type="button" class="lang-btn" data-lang="en" lang="en">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="tr" lang="tr">TR</button>
+        </div>
+        <button type="button" class="menu-toggle" aria-controls="nav" aria-expanded="false" hidden>
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg><span class="sr-only"><span data-i18n-en="Menu" data-i18n-tr="Menü">Menu</span></span>
+        </button>
       </div>
     </header>
 
-    <main class="main-grid">
-      <aside class="sidebar">
-        <img
-          class="profile-photo"
-          src="/assets/can-b-kalayci-photo.png"
-          alt="Portrait of Can B. Kalayci"
-          data-i18n-key="shared.photoAlt"
-          data-i18n-attr="alt"
-        />
-        <h2 class="name">Can B. Kalayci, Ph.D.</h2>
-        <p class="role" data-i18n-key="shared.role">Professor of Operations Research and Artificial Intelligence</p>
-
-        <ul class="contact-list">
-          <li><span data-i18n-en="Pamukkale University" data-i18n-tr="Pamukkale Üniversitesi">Pamukkale University</span></li>
-          <li><a href="mailto:cbkalayci@pau.edu.tr" data-i18n-en="Email" data-i18n-tr="E-posta">Email</a></li>
-          <li><a href="https://www.pau.edu.tr/endustri/" target="_blank" rel="noreferrer" data-i18n-en="Department Website" data-i18n-tr="Bölüm Web Sitesi">Department Website</a></li>
-          <li><a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer" data-i18n-en="University Website" data-i18n-tr="Üniversite Web Sitesi">University Website</a></li>
-          <li><a href="https://www.linkedin.com/in/cbkalayci" target="_blank" rel="noreferrer" data-i18n-en="LinkedIn" data-i18n-tr="LinkedIn">LinkedIn</a></li>
-          <li><a href="https://scholar.google.com/citations?user=iHetZQAAAAJ" target="_blank" rel="noreferrer" data-i18n-en="Google Scholar" data-i18n-tr="Google Scholar">Google Scholar</a></li>
-          <li><a href="https://orcid.org/0000-0003-2355-7015" target="_blank" rel="noreferrer" data-i18n-en="ORCID" data-i18n-tr="ORCID">ORCID</a></li>
-          <li><a href="https://www.scopus.com/authid/detail.uri?authorId=54951330900" target="_blank" rel="noreferrer" data-i18n-en="Scopus" data-i18n-tr="Scopus">Scopus</a></li>
-        </ul>
-      </aside>
-
+    <main id="main" class="wrap interior">
       <article class="content">
         <nav class="subnav" aria-label="CV sections" data-i18n-key="shared.cvSubnavAria" data-i18n-attr="aria-label">
           <a class="is-active" aria-current="page" href="/cv/" data-i18n-en="Overview" data-i18n-tr="Genel Bakış">Overview</a>
@@ -136,7 +123,27 @@
     </main>
 
     <footer class="footer">
-      <p>&copy; <span data-year></span> Can B. Kalayci</p>
+      <div class="wrap">
+        <div class="contact-list">
+          <div><div class="affiliation">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#building"></use></svg>
+              <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer"><span data-i18n-en="Pamukkale University" data-i18n-tr="Pamukkale Üniversitesi">Pamukkale University</span></a>
+              <span class="dot" aria-hidden="true"></span>
+              <a href="https://www.pau.edu.tr/endustri/" target="_blank" rel="noreferrer"><span data-i18n-en="Industrial Engineering" data-i18n-tr="Endüstri Mühendisliği">Industrial Engineering</span></a>
+            </div><a class="email" href="mailto:cbkalayci@pau.edu.tr"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"></use></svg>cbkalayci@pau.edu.tr</a></div>
+          <ul class="profiles">
+              <li><a href="https://scholar.google.com/citations?user=iHetZQAAAAJ" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#scholar"></use></svg>Google Scholar</a></li>
+              <li><a href="https://orcid.org/0000-0003-2355-7015" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#orcid"></use></svg>ORCID</a></li>
+              <li><a href="https://www.scopus.com/authid/detail.uri?authorId=54951330900" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#scopus"></use></svg>Scopus</a></li>
+              <li><a href="https://www.linkedin.com/in/cbkalayci" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"></use></svg>LinkedIn</a></li>
+            </ul>
+        </div>
+        <div class="footline">
+          <span>&copy; <span data-year></span> Can B. Kalayci</span>
+          <span data-i18n-en="Kınıklı Campus, 20160 Denizli, Türkiye" data-i18n-tr="Kınıklı Kampüsü, 20160 Denizli, Türkiye">Kınıklı Campus, 20160 Denizli, Türkiye</span>
+          <a href="#top"><span data-i18n-en="Back to top" data-i18n-tr="Başa dön">Back to top</span> <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#up"></use></svg></a>
+        </div>
+      </div>
     </footer>
 
     <script src="/script.js"></script>

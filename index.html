@@ -17,7 +17,7 @@
     <meta property="og:title" content="Can B. Kalayci, Ph.D." />
     <meta property="og:description" content="Academic homepage of Can B. Kalayci, Professor of Operations Research and Artificial Intelligence." />
     <meta property="og:url" content="https://cbkalayci.github.io/" />
-    <meta property="og:image" content="https://cbkalayci.github.io/assets/can-b-kalayci-photo.png" />
+    <meta property="og:image" content="https://cbkalayci.github.io/assets/can-b-kalayci.jpg" />
     <meta name="twitter:card" content="summary" />
     <!-- seo:end -->
     <link rel="stylesheet" href="/styles.css" />
@@ -30,7 +30,7 @@
         "honorificSuffix": "Ph.D.",
         "jobTitle": "Professor of Operations Research and Artificial Intelligence",
         "url": "https://cbkalayci.github.io/",
-        "image": "https://cbkalayci.github.io/assets/can-b-kalayci-photo.png",
+        "image": "https://cbkalayci.github.io/assets/can-b-kalayci.jpg",
         "affiliation": {
           "@type": "CollegeOrUniversity",
           "name": "Pamukkale University",
@@ -51,10 +51,11 @@
     </script>
   </head>
   <body>
-    <header class="masthead">
-      <div class="masthead-inner">
-        <a class="site-title" href="/">Can B. Kalayci</a>
-        <nav class="top-nav" aria-label="Main navigation" data-i18n-key="shared.topNavAria" data-i18n-attr="aria-label">
+    <header class="masthead" id="top">
+      <a class="skip" href="#main"><span data-i18n-en="Skip to content" data-i18n-tr="İçeriğe geç">Skip to content</span></a>
+      <div class="wrap masthead-inner">
+        <a class="site-title" href="/"><img alt="" src="/favicon.svg" width="35" height="35" />Can B. Kalayci</a>
+        <nav class="top-nav" id="nav" aria-label="Main navigation" data-i18n-key="shared.topNavAria" data-i18n-attr="aria-label">
           <a class="is-active" aria-current="page" href="/" data-i18n-en="Home" data-i18n-tr="Ana Sayfa">Home</a>
           <a href="/research/" data-i18n-en="Research" data-i18n-tr="Araştırma">Research</a>
           <a href="/publications/" data-i18n-en="Publications" data-i18n-tr="Yayınlar">Publications</a>
@@ -62,78 +63,102 @@
           <a href="/teaching/" data-i18n-en="Teaching" data-i18n-tr="Öğretim">Teaching</a>
           <a href="/cv/" data-i18n-en="CV" data-i18n-tr="CV">CV</a>
         </nav>
+        <div class="lang-switch" hidden role="group" aria-label="Language">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#globe"></use></svg>
+          <button type="button" class="lang-btn" data-lang="en" lang="en">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="tr" lang="tr">TR</button>
+        </div>
+        <button type="button" class="menu-toggle" aria-controls="nav" aria-expanded="false" hidden>
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg><span class="sr-only"><span data-i18n-en="Menu" data-i18n-tr="Menü">Menu</span></span>
+        </button>
       </div>
     </header>
 
-    <main class="main-grid">
-      <aside class="sidebar">
-        <img
-          class="profile-photo"
-          src="/assets/can-b-kalayci-photo.png"
-          alt="Portrait of Can B. Kalayci"
-          data-i18n-key="shared.photoAlt"
-          data-i18n-attr="alt"
-        />
-        <h1 class="name">Can B. Kalayci, Ph.D.</h1>
-        <p class="role" data-i18n-key="shared.role">Professor of Operations Research and Artificial Intelligence</p>
+    <main id="main">
+      <section class="hero" aria-labelledby="profile-name">
+        <div class="wrap hero-inner">
+          <div class="intro contact-list">
+            <div class="affiliation">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#building"></use></svg>
+              <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer"><span data-i18n-en="Pamukkale University" data-i18n-tr="Pamukkale Üniversitesi">Pamukkale University</span></a>
+              <span class="dot" aria-hidden="true"></span>
+              <a href="https://www.pau.edu.tr/endustri/" target="_blank" rel="noreferrer"><span data-i18n-en="Industrial Engineering" data-i18n-tr="Endüstri Mühendisliği">Industrial Engineering</span></a>
+            </div>
+            <h1 id="profile-name">Can B. Kalayci<span>, Ph.D.</span></h1>
+            <p class="role" data-i18n-key="shared.role">Professor of Operations Research and Artificial Intelligence</p>
+            <p class="bio" data-i18n-key="home.bio">I develop algorithms for vehicle routing and disassembly line balancing. My research draws on combinatorial optimization and machine learning to improve sustainability in logistics and manufacturing.</p>
+            <div class="actions">
+              <a class="email" href="mailto:cbkalayci@pau.edu.tr"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"></use></svg>cbkalayci@pau.edu.tr</a>
+              <a class="cv-link" href="/cv/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#cv"></use></svg><span data-i18n-en="Curriculum Vitae" data-i18n-tr="Özgeçmiş">Curriculum Vitae</span></a>
+            </div>
+            <ul class="profiles">
+              <li><a href="https://scholar.google.com/citations?user=iHetZQAAAAJ" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#scholar"></use></svg>Google Scholar</a></li>
+              <li><a href="https://orcid.org/0000-0003-2355-7015" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#orcid"></use></svg>ORCID</a></li>
+              <li><a href="https://www.scopus.com/authid/detail.uri?authorId=54951330900" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#scopus"></use></svg>Scopus</a></li>
+              <li><a href="https://www.linkedin.com/in/cbkalayci" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"></use></svg>LinkedIn</a></li>
+            </ul>
+          </div>
+          <div class="portrait">
+            <img class="profile-photo" src="/assets/can-b-kalayci.jpg" width="640" height="640" alt="Portrait of Can B. Kalayci" data-i18n-key="shared.photoAlt" data-i18n-attr="alt" fetchpriority="high" />
+          </div>
+        </div>
+      </section>
 
-        <ul class="contact-list">
-          <li><span data-i18n-en="Pamukkale University" data-i18n-tr="Pamukkale Üniversitesi">Pamukkale University</span></li>
-          <li><a href="mailto:cbkalayci@pau.edu.tr" data-i18n-en="Email" data-i18n-tr="E-posta">Email</a></li>
-          <li><a href="https://www.pau.edu.tr/endustri/" target="_blank" rel="noreferrer" data-i18n-en="Department Website" data-i18n-tr="Bölüm Web Sitesi">Department Website</a></li>
-          <li><a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer" data-i18n-en="University Website" data-i18n-tr="Üniversite Web Sitesi">University Website</a></li>
-          <li><a href="https://www.linkedin.com/in/cbkalayci" target="_blank" rel="noreferrer" data-i18n-en="LinkedIn" data-i18n-tr="LinkedIn">LinkedIn</a></li>
-          <li><a href="https://scholar.google.com/citations?user=iHetZQAAAAJ" target="_blank" rel="noreferrer" data-i18n-en="Google Scholar" data-i18n-tr="Google Scholar">Google Scholar</a></li>
-          <li><a href="https://orcid.org/0000-0003-2355-7015" target="_blank" rel="noreferrer" data-i18n-en="ORCID" data-i18n-tr="ORCID">ORCID</a></li>
-          <li><a href="https://www.scopus.com/authid/detail.uri?authorId=54951330900" target="_blank" rel="noreferrer" data-i18n-en="Scopus" data-i18n-tr="Scopus">Scopus</a></li>
-        </ul>
-      </aside>
-
-      <article class="content">
-        <p data-i18n-key="home.bio1">
-          I work on optimization and AI methodologies for complex decision systems,
-          with a focus on routing, sustainable manufacturing, disassembly line balancing,
-          and combinatorial optimization.
-        </p>
-
-        <p data-i18n-key="home.bio2">
-          My recent studies include hybrid metaheuristics, machine-learning assisted
-          optimization, and sustainability-oriented modeling for industrial engineering
-          applications.
-        </p>
-
-        <p class="address" data-i18n-key="home.address" data-i18n-html="true">
-          Department of Industrial Engineering,
-          <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer">Pamukkale University</a>
-          <br />
-          Kinikli Campus, 20160 Denizli, Turkey
-        </p>
-
-        <h2 data-i18n-key="home.selectedHeading">Recent Publications</h2>
+      <section class="wrap recent" aria-labelledby="publications">
+        <div class="section-heading">
+          <h2 id="publications" data-i18n-key="home.selectedHeading">Recent Publications</h2>
+          <a class="more" href="/publications/"><span data-i18n-en="All publications (34)" data-i18n-tr="Tüm yayınlar (34)">All publications (34)</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"></use></svg></a>
+        </div>
         <ol class="pub-list home-pubs">
-          <li>
-            <a href="https://doi.org/10.1007/s00500-025-10955-8" target="_blank" rel="noreferrer">An enhanced variable neighborhood search algorithm for rich multi-compartment vehicle routing problems.</a>
-            <span class="pub-meta">Polat, O., Kalayci, C.B., Topaloğlu, D. <em>Soft Computing</em>, 2026.</span>
+          <li data-year="2026" data-doi="10.1007/s00500-025-10955-8">
+            <span class="year">2026</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-polatEnhancedVariableNeighborhood2026"><a href="https://doi.org/10.1007/s00500-025-10955-8" target="_blank" rel="noreferrer">An enhanced variable neighborhood search algorithm for rich multi-compartment vehicle routing problems</a></div>
+              <div class="byline">O. Polat, <strong>C. B. Kalayci</strong>, D. Topaloğlu</div>
+              <em class="venue">Soft Computing</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1007/s00500-025-10955-8" target="_blank" rel="noreferrer" aria-describedby="paper-polatEnhancedVariableNeighborhood2026">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a></div>
           </li>
-          <li>
-            <a href="https://doi.org/10.1007/978-3-031-82949-9_9" target="_blank" rel="noreferrer">Application of Adapt-CMSA to the Electric Vehicle Routing Problem with Simultaneous Pickup and Deliveries.</a>
-            <span class="pub-meta">Akbay, Mehmet Anil, Blum, Christian, Kalayci, Can Berk. <em>Computer Aided Systems Theory – EUROCAST 2024 (Lecture Notes in Computer Science)</em>, 2025.</span>
+          <li data-year="2025" data-doi="10.1007/978-3-031-82949-9_9">
+            <span class="year">2025</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-akbayApplicationAdaptCMSA2025"><a href="https://doi.org/10.1007/978-3-031-82949-9_9" target="_blank" rel="noreferrer">Application of Adapt-CMSA to the Electric Vehicle Routing Problem with Simultaneous Pickup and Deliveries</a></div>
+              <div class="byline">Mehmet Anıl Akbay, Christian Blum, <strong>Can Berk Kalayci</strong></div>
+              <em class="venue">Computer Aided Systems Theory – EUROCAST 2024 (Lecture Notes in Computer Science)</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1007/978-3-031-82949-9_9" target="_blank" rel="noreferrer" aria-describedby="paper-akbayApplicationAdaptCMSA2025">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a></div>
           </li>
-          <li>
-            <a href="https://doi.org/10.1016/j.cie.2024.109898" target="_blank" rel="noreferrer">Advances in Partial Disassembly Line Balancing: A State-of-the-Art Review.</a>
-            <span class="pub-meta">Güler, E., Kalayci, C.B., Ali Ilgin, M., Özceylan, E., Güngör, A. <em>Computers and Industrial Engineering</em>, 2024.</span>
+          <li data-year="2024" data-doi="10.1016/j.cie.2024.109898">
+            <span class="year">2024</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-gulerAdvancesPartialDisassembly2024"><a href="https://doi.org/10.1016/j.cie.2024.109898" target="_blank" rel="noreferrer">Advances in Partial Disassembly Line Balancing: A State-of-the-Art Review</a></div>
+              <div class="byline">E. Güler, <strong>C. B. Kalayci</strong>, M. Ali Ilgin, E. Özceylan, A. Güngör</div>
+              <em class="venue">Computers and Industrial Engineering</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.cie.2024.109898" target="_blank" rel="noreferrer" aria-describedby="paper-gulerAdvancesPartialDisassembly2024">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a></div>
           </li>
-          <li>
-            <a href="https://doi.org/10.1007/s10479-024-06295-9" target="_blank" rel="noreferrer">CMSA based on set covering models for packing and routing problems.</a>
-            <span class="pub-meta">Akbay, Mehmet Anil, Blum, Christian, Kalayci, Can Berk. <em>Annals of Operations Research</em>, 2024.</span>
+          <li data-year="2024" data-doi="10.1007/s10479-024-06295-9">
+            <span class="year">2024</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-akbay2024cmsa"><a href="https://doi.org/10.1007/s10479-024-06295-9" target="_blank" rel="noreferrer">CMSA based on set covering models for packing and routing problems</a></div>
+              <div class="byline">Mehmet Anıl Akbay, Christian Blum, <strong>Can Berk Kalayci</strong></div>
+              <em class="venue">Annals of Operations Research</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1007/s10479-024-06295-9" target="_blank" rel="noreferrer" aria-describedby="paper-akbay2024cmsa">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a></div>
           </li>
         </ol>
-        <p class="more-link"><a href="/publications/" data-i18n-en="All publications →" data-i18n-tr="Tüm yayınlar →">All publications →</a></p>
-      </article>
+      </section>
     </main>
 
     <footer class="footer">
-      <p>&copy; <span data-year></span> Can B. Kalayci</p>
+      <div class="wrap">
+        <div class="footline">
+          <span>&copy; <span data-year></span> Can B. Kalayci</span>
+          <span data-i18n-en="Kınıklı Campus, 20160 Denizli, Türkiye" data-i18n-tr="Kınıklı Kampüsü, 20160 Denizli, Türkiye">Kınıklı Campus, 20160 Denizli, Türkiye</span>
+          <a href="#top"><span data-i18n-en="Back to top" data-i18n-tr="Başa dön">Back to top</span> <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#up"></use></svg></a>
+        </div>
+      </div>
     </footer>
 
     <script src="/script.js"></script>

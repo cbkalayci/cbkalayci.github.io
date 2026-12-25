@@ -6,7 +6,7 @@
     <title>Publications | Can B. Kalayci</title>
     <meta
       name="description"
-      content="Complete publications list of Can B. Kalayci."
+      content="Search publications by Can B. Kalayci by topic, author, year or DOI and download BibTeX citations."
     />
     <!-- seo:start -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -15,18 +15,19 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Can B. Kalayci" />
     <meta property="og:title" content="Publications | Can B. Kalayci" />
-    <meta property="og:description" content="Complete publications list of Can B. Kalayci." />
+    <meta property="og:description" content="Search publications by Can B. Kalayci by topic, author, year or DOI and download BibTeX citations." />
     <meta property="og:url" content="https://cbkalayci.github.io/publications/" />
-    <meta property="og:image" content="https://cbkalayci.github.io/assets/can-b-kalayci-photo.png" />
+    <meta property="og:image" content="https://cbkalayci.github.io/assets/can-b-kalayci.jpg" />
     <meta name="twitter:card" content="summary" />
     <!-- seo:end -->
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="masthead">
-      <div class="masthead-inner">
-        <a class="site-title" href="/">Can B. Kalayci</a>
-        <nav class="top-nav" aria-label="Main navigation" data-i18n-key="shared.topNavAria" data-i18n-attr="aria-label">
+    <header class="masthead" id="top">
+      <a class="skip" href="#main"><span data-i18n-en="Skip to content" data-i18n-tr="İçeriğe geç">Skip to content</span></a>
+      <div class="wrap masthead-inner">
+        <a class="site-title" href="/"><img alt="" src="/favicon.svg" width="35" height="35" />Can B. Kalayci</a>
+        <nav class="top-nav" id="nav" aria-label="Main navigation" data-i18n-key="shared.topNavAria" data-i18n-attr="aria-label">
           <a href="/" data-i18n-en="Home" data-i18n-tr="Ana Sayfa">Home</a>
           <a href="/research/" data-i18n-en="Research" data-i18n-tr="Araştırma">Research</a>
           <a class="is-active" aria-current="page" href="/publications/" data-i18n-en="Publications" data-i18n-tr="Yayınlar">Publications</a>
@@ -34,218 +35,372 @@
           <a href="/teaching/" data-i18n-en="Teaching" data-i18n-tr="Öğretim">Teaching</a>
           <a href="/cv/" data-i18n-en="CV" data-i18n-tr="CV">CV</a>
         </nav>
+        <div class="lang-switch" hidden role="group" aria-label="Language">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#globe"></use></svg>
+          <button type="button" class="lang-btn" data-lang="en" lang="en">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="tr" lang="tr">TR</button>
+        </div>
+        <button type="button" class="menu-toggle" aria-controls="nav" aria-expanded="false" hidden>
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg><span class="sr-only"><span data-i18n-en="Menu" data-i18n-tr="Menü">Menu</span></span>
+        </button>
       </div>
     </header>
 
-    <main class="main-grid">
-      <aside class="sidebar">
-        <img
-          class="profile-photo"
-          src="/assets/can-b-kalayci-photo.png"
-          alt="Portrait of Can B. Kalayci"
-          data-i18n-key="shared.photoAlt"
-          data-i18n-attr="alt"
-        />
-        <h2 class="name">Can B. Kalayci, Ph.D.</h2>
-        <p class="role" data-i18n-key="shared.role">Professor of Operations Research and Artificial Intelligence</p>
-
-        <ul class="contact-list">
-          <li><span data-i18n-en="Pamukkale University" data-i18n-tr="Pamukkale Üniversitesi">Pamukkale University</span></li>
-          <li><a href="mailto:cbkalayci@pau.edu.tr" data-i18n-en="Email" data-i18n-tr="E-posta">Email</a></li>
-          <li><a href="https://www.pau.edu.tr/endustri/" target="_blank" rel="noreferrer" data-i18n-en="Department Website" data-i18n-tr="Bölüm Web Sitesi">Department Website</a></li>
-          <li><a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer" data-i18n-en="University Website" data-i18n-tr="Üniversite Web Sitesi">University Website</a></li>
-          <li><a href="https://www.linkedin.com/in/cbkalayci" target="_blank" rel="noreferrer" data-i18n-en="LinkedIn" data-i18n-tr="LinkedIn">LinkedIn</a></li>
-          <li><a href="https://scholar.google.com/citations?user=iHetZQAAAAJ" target="_blank" rel="noreferrer" data-i18n-en="Google Scholar" data-i18n-tr="Google Scholar">Google Scholar</a></li>
-          <li><a href="https://orcid.org/0000-0003-2355-7015" target="_blank" rel="noreferrer" data-i18n-en="ORCID" data-i18n-tr="ORCID">ORCID</a></li>
-          <li><a href="https://www.scopus.com/authid/detail.uri?authorId=54951330900" target="_blank" rel="noreferrer" data-i18n-en="Scopus" data-i18n-tr="Scopus">Scopus</a></li>
-        </ul>
-      </aside>
-
+    <main id="main" class="wrap interior archive">
       <article class="content">
         <h1 data-i18n-key="publications.title">Publications</h1>
-        <p class="subtitle">Complete list (31 records)</p>
-
-        <div class="pub-tools" aria-label="Publication filters" data-i18n-key="publications.filtersAria" data-i18n-attr="aria-label">
-          <label class="pub-tool">
-            <span data-i18n-en="Search" data-i18n-tr="Ara">Search</span>
-            <input id="pub-search" type="search" placeholder="Title, author, journal" />
+        <div class="pub-tools" role="search" aria-label="Publication filters" data-i18n-key="publications.filtersAria" data-i18n-attr="aria-label" hidden>
+          <label class="search">
+            <span class="sr-only" data-i18n-en="Search publications" data-i18n-tr="Yayınlarda ara">Search publications</span>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#search"></use></svg>
+            <input id="pub-search" type="search" placeholder="Title, author, journal or DOI" />
           </label>
-          <label class="pub-tool">
-            <span data-i18n-en="Year" data-i18n-tr="Yıl">Year</span>
+          <label>
+            <span class="sr-only" data-i18n-en="Year" data-i18n-tr="Yıl">Year</span>
             <select id="pub-year-filter">
-              <option value="all" data-i18n-en="All Years" data-i18n-tr="Tüm Yıllar">All Years</option>
+              <option value="all" data-i18n-en="All years" data-i18n-tr="Tüm yıllar">All years</option>
             </select>
           </label>
-          <p id="pub-count" class="pub-count" aria-live="polite"></p>
         </div>
-
+        <div class="result-info">
+          <p id="pub-count" aria-live="polite">34 publications</p>
+          <button hidden id="clear" type="button" data-i18n-en="Clear filters" data-i18n-tr="Filtreleri temizle">Clear filters</button>
+        </div>
+        <p id="no-results" hidden data-i18n-en="No matches. Try a different name, keyword or year." data-i18n-tr="Sonuç bulunamadı. Başka bir isim, anahtar kelime veya yıl deneyin.">No matches. Try a different name, keyword or year.</p>
         <ol class="pub-list">
-          <li data-year="2026" data-search="an enhanced variable neighborhood search algorithm for rich multi-compartment vehicle routing problems polat, o., kalayci, c.b., topaloğlu, d. soft computing 2026">
-            <strong>An enhanced variable neighborhood search algorithm for rich multi-compartment vehicle routing problems.</strong>
-            Polat, O., Kalayci, C.B., Topaloğlu, D.
-            <em>Soft Computing</em>, 2026. <a href="https://doi.org/10.1007/s00500-025-10955-8" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2026" data-doi="10.1007/s00500-025-10955-8">
+            <span class="year">2026</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-polatEnhancedVariableNeighborhood2026"><a href="https://doi.org/10.1007/s00500-025-10955-8" target="_blank" rel="noreferrer">An enhanced variable neighborhood search algorithm for rich multi-compartment vehicle routing problems</a></div>
+              <div class="byline">O. Polat, <strong>C. B. Kalayci</strong>, D. Topaloğlu</div>
+              <em class="venue">Soft Computing</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1007/s00500-025-10955-8" target="_blank" rel="noreferrer" aria-describedby="paper-polatEnhancedVariableNeighborhood2026">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BpolatEnhancedVariableNeighborhood2026%2C%0A%20%20title%20%3D%20%7BAn%20enhanced%20variable%20neighborhood%20search%20algorithm%20for%20rich%20multi-compartment%20vehicle%20routing%20problems%7D%2C%0A%20%20author%20%3D%20%7BPolat%2C%20O.%20and%20Kalayci%2C%20C.B.%20and%20Topalo%C4%9Flu%2C%20D.%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20journal%20%3D%20%7BSoft%20Computing%7D%2C%0A%20%20volume%20%3D%20%7B30%7D%2C%0A%20%20number%20%3D%20%7B1%7D%2C%0A%20%20pages%20%3D%20%7B327--352%7D%2C%0A%20%20doi%20%3D%20%7B10.1007%2Fs00500-025-10955-8%7D%0A%7D%0A" download="polatEnhancedVariableNeighborhood2026.bib" aria-describedby="paper-polatEnhancedVariableNeighborhood2026"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2025" data-search="application of adapt-cmsa to the electric vehicle routing problem with simultaneous pickup and deliveries akbay, mehmet anil, blum, christian, kalayci, can berk computer aided systems theory – eurocast 2024 (lecture notes in computer science) 2025">
-            <strong>Application of Adapt-CMSA to the Electric Vehicle Routing Problem with Simultaneous Pickup and Deliveries.</strong>
-            Akbay, Mehmet Anil, Blum, Christian, Kalayci, Can Berk.
-            <em>Computer Aided Systems Theory – EUROCAST 2024 (Lecture Notes in Computer Science)</em>, 2025. <a href="https://doi.org/10.1007/978-3-031-82949-9_9" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2025" data-doi="10.1007/978-3-031-82949-9_9">
+            <span class="year">2025</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-akbayApplicationAdaptCMSA2025"><a href="https://doi.org/10.1007/978-3-031-82949-9_9" target="_blank" rel="noreferrer">Application of Adapt-CMSA to the Electric Vehicle Routing Problem with Simultaneous Pickup and Deliveries</a></div>
+              <div class="byline">Mehmet Anıl Akbay, Christian Blum, <strong>Can Berk Kalayci</strong></div>
+              <em class="venue">Computer Aided Systems Theory – EUROCAST 2024 (Lecture Notes in Computer Science)</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1007/978-3-031-82949-9_9" target="_blank" rel="noreferrer" aria-describedby="paper-akbayApplicationAdaptCMSA2025">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40incollection%7BakbayApplicationAdaptCMSA2025%2C%0A%20%20title%20%3D%20%7BApplication%20of%20Adapt-CMSA%20to%20the%20Electric%20Vehicle%20Routing%20Problem%20with%20Simultaneous%20Pickup%20and%20Deliveries%7D%2C%0A%20%20author%20%3D%20%7BAkbay%2C%20Mehmet%20An%7B%5Ci%7Dl%20and%20Blum%2C%20Christian%20and%20Kalayci%2C%20Can%20Berk%7D%2C%0A%20%20booktitle%20%3D%20%7BComputer%20Aided%20Systems%20Theory%20%E2%80%93%20EUROCAST%202024%20(Lecture%20Notes%20in%20Computer%20Science)%7D%2C%0A%20%20pages%20%3D%20%7B90--106%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20doi%20%3D%20%7B10.1007%2F978-3-031-82949-9_9%7D%2C%0A%20%20publisher%20%3D%20%7BSpringer%7D%0A%7D%0A" download="akbayApplicationAdaptCMSA2025.bib" aria-describedby="paper-akbayApplicationAdaptCMSA2025"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2024" data-search="advances in partial disassembly line balancing: a state-of-the-art review güler, e., kalayci, c.b., ali ilgin, m., özceylan, e., güngör, a. computers and industrial engineering 2024">
-            <strong>Advances in Partial Disassembly Line Balancing: A State-of-the-Art Review.</strong>
-            Güler, E., Kalayci, C.B., Ali Ilgin, M., Özceylan, E., Güngör, A.
-            <em>Computers and Industrial Engineering</em>, 2024. <a href="https://doi.org/10.1016/j.cie.2024.109898" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2024" data-doi="10.1016/j.cie.2024.109898">
+            <span class="year">2024</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-gulerAdvancesPartialDisassembly2024"><a href="https://doi.org/10.1016/j.cie.2024.109898" target="_blank" rel="noreferrer">Advances in Partial Disassembly Line Balancing: A State-of-the-Art Review</a></div>
+              <div class="byline">E. Güler, <strong>C. B. Kalayci</strong>, M. Ali Ilgin, E. Özceylan, A. Güngör</div>
+              <em class="venue">Computers and Industrial Engineering</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.cie.2024.109898" target="_blank" rel="noreferrer" aria-describedby="paper-gulerAdvancesPartialDisassembly2024">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BgulerAdvancesPartialDisassembly2024%2C%0A%20%20title%20%3D%20%7BAdvances%20in%20Partial%20Disassembly%20Line%20Balancing%3A%20%7B%7BA%7D%7D%20State-of-the-Art%20Review%7D%2C%0A%20%20author%20%3D%20%7BG%C3%BCler%2C%20E.%20and%20Kalayci%2C%20C.B.%20and%20Ali%20Ilgin%2C%20M.%20and%20%C3%96zceylan%2C%20E.%20and%20G%C3%BCng%C3%B6r%2C%20A.%7D%2C%0A%20%20year%20%3D%20%7B2024%7D%2C%0A%20%20journal%20%3D%20%7BComputers%20and%20Industrial%20Engineering%7D%2C%0A%20%20volume%20%3D%20%7B188%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.cie.2024.109898%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85184148317%26doi%3D10.1016%252fj.cie.2024.109898%26partnerID%3D40%26md5%3D16c31da58c0fef4d50417b9745024bd4%7D%0A%7D%0A" download="gulerAdvancesPartialDisassembly2024.bib" aria-describedby="paper-gulerAdvancesPartialDisassembly2024"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2024" data-search="cmsa based on set covering models for packing and routing problems akbay, mehmet anil, blum, christian, kalayci, can berk annals of operations research 2024">
-            <strong>CMSA based on set covering models for packing and routing problems.</strong>
-            Akbay, Mehmet Anil, Blum, Christian, Kalayci, Can Berk.
-            <em>Annals of Operations Research</em>, 2024. <a href="https://doi.org/10.1007/s10479-024-06295-9" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2024" data-doi="10.1007/s10479-024-06295-9">
+            <span class="year">2024</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-akbay2024cmsa"><a href="https://doi.org/10.1007/s10479-024-06295-9" target="_blank" rel="noreferrer">CMSA based on set covering models for packing and routing problems</a></div>
+              <div class="byline">Mehmet Anıl Akbay, Christian Blum, <strong>Can Berk Kalayci</strong></div>
+              <em class="venue">Annals of Operations Research</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1007/s10479-024-06295-9" target="_blank" rel="noreferrer" aria-describedby="paper-akbay2024cmsa">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7Bakbay2024cmsa%2C%0A%20%20title%3D%7BCMSA%20based%20on%20set%20covering%20models%20for%20packing%20and%20routing%20problems%7D%2C%0A%20%20author%20%3D%20%7BAkbay%2C%20Mehmet%20An%7B%5Ci%7Dl%20and%20Blum%2C%20Christian%20and%20Kalayci%2C%20Can%20Berk%7D%2C%0A%20%20journal%3D%7BAnnals%20of%20Operations%20Research%7D%2C%0A%20%20volume%3D%7B343%7D%2C%0A%20%20number%3D%7B1%7D%2C%0A%20%20pages%3D%7B1--38%7D%2C%0A%20%20year%3D%7B2024%7D%2C%0A%20%20doi%20%3D%20%7B10.1007%2Fs10479-024-06295-9%7D%2C%0A%20%20publisher%3D%7BSpringer%7D%0A%7D%0A" download="akbay2024cmsa.bib" aria-describedby="paper-akbay2024cmsa"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2024" data-search="enhancing combinatorial optimization with classical and quantum generative models alcazar, j., ghazi vakili, m., kalayci, c.b., perdomo-ortiz, a. nature communications 2024">
-            <strong>Enhancing Combinatorial Optimization with Classical and Quantum Generative Models.</strong>
-            Alcazar, J., Ghazi Vakili, M., Kalayci, C.B., Perdomo-Ortiz, A.
-            <em>Nature Communications</em>, 2024. <a href="https://doi.org/10.1038/s41467-024-46959-5" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2024" data-doi="10.1038/s41467-024-46959-5">
+            <span class="year">2024</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-alcazarEnhancingCombinatorialOptimization2024"><a href="https://doi.org/10.1038/s41467-024-46959-5" target="_blank" rel="noreferrer">Enhancing Combinatorial Optimization with Classical and Quantum Generative Models</a></div>
+              <div class="byline">J. Alcazar, M. Ghazi Vakili, <strong>C. B. Kalayci</strong>, A. Perdomo-Ortiz</div>
+              <em class="venue">Nature Communications</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1038/s41467-024-46959-5" target="_blank" rel="noreferrer" aria-describedby="paper-alcazarEnhancingCombinatorialOptimization2024">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BalcazarEnhancingCombinatorialOptimization2024%2C%0A%20%20title%20%3D%20%7BEnhancing%20Combinatorial%20Optimization%20with%20Classical%20and%20Quantum%20Generative%20Models%7D%2C%0A%20%20author%20%3D%20%7BAlcazar%2C%20J.%20and%20Ghazi%20Vakili%2C%20M.%20and%20Kalayci%2C%20C.B.%20and%20Perdomo-Ortiz%2C%20A.%7D%2C%0A%20%20year%20%3D%20%7B2024%7D%2C%0A%20%20journal%20%3D%20%7BNature%20Communications%7D%2C%0A%20%20volume%20%3D%20%7B15%7D%2C%0A%20%20number%20%3D%20%7B1%7D%2C%0A%20%20doi%20%3D%20%7B10.1038%2Fs41467-024-46959-5%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85189016688%26doi%3D10.1038%252fs41467-024-46959-5%26partnerID%3D40%26md5%3Df4580d128481529656c8ee7277671f52%7D%0A%7D%0A" download="alcazarEnhancingCombinatorialOptimization2024.bib" aria-describedby="paper-alcazarEnhancingCombinatorialOptimization2024"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2022" data-search="low-cycle fatigue parameters and fatigue life estimation of high-strength steels with artificial neural networks soyer, m.a., kalaycı, c.b., karakaş, ö. fatigue and fracture of engineering materials and structures 2022">
-            <strong>Low-Cycle Fatigue Parameters and Fatigue Life Estimation of High-Strength Steels with Artificial Neural Networks.</strong>
-            Soyer, M.A., Kalaycı, C.B., Karakaş, Ö.
-            <em>Fatigue and Fracture of Engineering Materials and Structures</em>, 2022. <a href="https://doi.org/10.1111/ffe.13847" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2023" data-doi="10.5505/pajes.2023.49769">
+            <span class="year">2023</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciReviewElectricVehicle2023"><a href="https://doi.org/10.5505/pajes.2023.49769" target="_blank" rel="noreferrer">A review on the electric vehicle routing problems</a></div>
+              <div class="byline"><strong>Can Berk Kalaycı</strong>, Yusuf Yılmaz</div>
+              <em class="venue">Pamukkale University Journal of Engineering Sciences</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.5505/pajes.2023.49769" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciReviewElectricVehicle2023">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciReviewElectricVehicle2023%2C%0A%20%20title%20%3D%20%7BA%20review%20on%20the%20electric%20vehicle%20routing%20problems%7D%2C%0A%20%20author%20%3D%20%7BKalayc%C4%B1%2C%20Can%20Berk%20and%20Y%C4%B1lmaz%2C%20Yusuf%7D%2C%0A%20%20journal%20%3D%20%7BPamukkale%20University%20Journal%20of%20Engineering%20Sciences%7D%2C%0A%20%20year%20%3D%20%7B2023%7D%2C%0A%20%20volume%20%3D%20%7B29%7D%2C%0A%20%20number%20%3D%20%7B8%7D%2C%0A%20%20pages%20%3D%20%7B855--869%7D%2C%0A%20%20doi%20%3D%20%7B10.5505%2Fpajes.2023.49769%7D%0A%7D%0A" download="kalayciReviewElectricVehicle2023.bib" aria-describedby="paper-kalayciReviewElectricVehicle2023"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2022" data-search="modelling and solving the milk collection problem with realistic constraints polat, o., berk kalayci, c., topaloğlu, d. computers and operations research 2022">
-            <strong>Modelling and Solving the Milk Collection Problem with Realistic Constraints.</strong>
-            Polat, O., Berk Kalayci, C., Topaloğlu, D.
-            <em>Computers and Operations Research</em>, 2022. <a href="https://doi.org/10.1016/j.cor.2022.105759" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2023" data-doi="10.5505/pajes.2023.50280">
+            <span class="year">2023</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-topalogluHeuristicAlgorithms2023"><a href="https://doi.org/10.5505/pajes.2023.50280" target="_blank" rel="noreferrer">Heuristic algorithms for solving the multi-compartment vehicle routing problem with time windows and heterogeneous fleet</a></div>
+              <div class="byline">Duygu Topaloglu, Olcay Polat, <strong>Can Berk Kalayci</strong></div>
+              <em class="venue">Pamukkale University Journal of Engineering Sciences</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.5505/pajes.2023.50280" target="_blank" rel="noreferrer" aria-describedby="paper-topalogluHeuristicAlgorithms2023">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BtopalogluHeuristicAlgorithms2023%2C%0A%20%20title%20%3D%20%7BHeuristic%20algorithms%20for%20solving%20the%20multi-compartment%20vehicle%20routing%20problem%20with%20time%20windows%20and%20heterogeneous%20fleet%7D%2C%0A%20%20author%20%3D%20%7BTopaloglu%2C%20Duygu%20and%20Polat%2C%20Olcay%20and%20Kalayci%2C%20Can%20Berk%7D%2C%0A%20%20journal%20%3D%20%7BPamukkale%20University%20Journal%20of%20Engineering%20Sciences%7D%2C%0A%20%20year%20%3D%20%7B2023%7D%2C%0A%20%20volume%20%3D%20%7B29%7D%2C%0A%20%20number%20%3D%20%7B8%7D%2C%0A%20%20pages%20%3D%20%7B870--884%7D%2C%0A%20%20doi%20%3D%20%7B10.5505%2Fpajes.2023.50280%7D%0A%7D%0A" download="topalogluHeuristicAlgorithms2023.bib" aria-describedby="paper-topalogluHeuristicAlgorithms2023"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2022" data-search="variable neighborhood search algorithms to solve the electric vehicle routing problem with simultaneous pickup and delivery yilmaz, y., kalayci, c.b. mathematics 2022">
-            <strong>Variable Neighborhood Search Algorithms to Solve the Electric Vehicle Routing Problem with Simultaneous Pickup and Delivery.</strong>
-            Yilmaz, Y., Kalayci, C.B.
-            <em>Mathematics</em>, 2022. <a href="https://doi.org/10.3390/math10173108" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2022" data-doi="10.1111/ffe.13847">
+            <span class="year">2022</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-soyerLowcycleFatigueParameters2022"><a href="https://doi.org/10.1111/ffe.13847" target="_blank" rel="noreferrer">Low-Cycle Fatigue Parameters and Fatigue Life Estimation of High-Strength Steels with Artificial Neural Networks</a></div>
+              <div class="byline">M. A. Soyer, <strong>C. B. Kalaycı</strong>, Ö. Karakaş</div>
+              <em class="venue">Fatigue and Fracture of Engineering Materials and Structures</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1111/ffe.13847" target="_blank" rel="noreferrer" aria-describedby="paper-soyerLowcycleFatigueParameters2022">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BsoyerLowcycleFatigueParameters2022%2C%0A%20%20title%20%3D%20%7BLow-Cycle%20Fatigue%20Parameters%20and%20Fatigue%20Life%20Estimation%20of%20High-Strength%20Steels%20with%20Artificial%20Neural%20Networks%7D%2C%0A%20%20author%20%3D%20%7BSoyer%2C%20M.A.%20and%20Kalayc%C4%B1%2C%20C.B.%20and%20Karaka%C5%9F%2C%20%C3%96.%7D%2C%0A%20%20year%20%3D%20%7B2022%7D%2C%0A%20%20journal%20%3D%20%7BFatigue%20and%20Fracture%20of%20Engineering%20Materials%20and%20Structures%7D%2C%0A%20%20volume%20%3D%20%7B45%7D%2C%0A%20%20number%20%3D%20%7B12%7D%2C%0A%20%20pages%20%3D%20%7B3764--3785%7D%2C%0A%20%20doi%20%3D%20%7B10.1111%2Fffe.13847%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85138613854%26doi%3D10.1111%252fffe.13847%26partnerID%3D40%26md5%3D723b88c7747224a4b3976ec816260a97%7D%0A%7D%0A" download="soyerLowcycleFatigueParameters2022.bib" aria-describedby="paper-soyerLowcycleFatigueParameters2022"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2022" data-search="variable neighborhood search for the two-echelon electric vehicle routing problem with time windows akbay, m.a., kalayci, c.b., blum, c., polat, o. applied sciences (switzerland) 2022">
-            <strong>Variable Neighborhood Search for the Two-Echelon Electric Vehicle Routing Problem with Time Windows.</strong>
-            Akbay, M.A., Kalayci, C.B., Blum, C., Polat, O.
-            <em>Applied Sciences (Switzerland)</em>, 2022. <a href="https://doi.org/10.3390/app12031014" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2022" data-doi="10.1016/j.cor.2022.105759">
+            <span class="year">2022</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-polatModellingSolvingMilk2022"><a href="https://doi.org/10.1016/j.cor.2022.105759" target="_blank" rel="noreferrer">Modelling and Solving the Milk Collection Problem with Realistic Constraints</a></div>
+              <div class="byline">O. Polat, <strong>C. Berk Kalayci</strong>, D. Topaloğlu</div>
+              <em class="venue">Computers and Operations Research</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.cor.2022.105759" target="_blank" rel="noreferrer" aria-describedby="paper-polatModellingSolvingMilk2022">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BpolatModellingSolvingMilk2022%2C%0A%20%20title%20%3D%20%7BModelling%20and%20Solving%20the%20Milk%20Collection%20Problem%20with%20Realistic%20Constraints%7D%2C%0A%20%20author%20%3D%20%7BPolat%2C%20O.%20and%20Berk%20Kalayci%2C%20C.%20and%20Topalo%C4%9Flu%2C%20D.%7D%2C%0A%20%20year%20%3D%20%7B2022%7D%2C%0A%20%20journal%20%3D%20%7BComputers%20and%20Operations%20Research%7D%2C%0A%20%20volume%20%3D%20%7B142%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.cor.2022.105759%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85124627376%26doi%3D10.1016%252fj.cor.2022.105759%26partnerID%3D40%26md5%3Dfd00658ae1a21690ca0359aad065ac94%7D%0A%7D%0A" download="polatModellingSolvingMilk2022.bib" aria-describedby="paper-polatModellingSolvingMilk2022"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2021" data-search="a variable neighborhood search algorithm for cost-balanced travelling salesman problem akbay, m.a., kalayci, c.b. advances in intelligent systems and computing 2021">
-            <strong>A Variable Neighborhood Search Algorithm for Cost-Balanced Travelling Salesman Problem.</strong>
-            Akbay, M.A., Kalayci, C.B.
-            <em>Advances in Intelligent Systems and Computing</em>, 2021. <a href="https://doi.org/10.1007/978-3-030-68520-1_3" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2022" data-doi="10.3390/math10173108">
+            <span class="year">2022</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-yilmazVariableNeighborhoodSearch2022"><a href="https://doi.org/10.3390/math10173108" target="_blank" rel="noreferrer">Variable Neighborhood Search Algorithms to Solve the Electric Vehicle Routing Problem with Simultaneous Pickup and Delivery</a></div>
+              <div class="byline">Y. Yilmaz, <strong>C. B. Kalayci</strong></div>
+              <em class="venue">Mathematics</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.3390/math10173108" target="_blank" rel="noreferrer" aria-describedby="paper-yilmazVariableNeighborhoodSearch2022">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7ByilmazVariableNeighborhoodSearch2022%2C%0A%20%20title%20%3D%20%7BVariable%20%7B%7BNeighborhood%20Search%20Algorithms%7D%7D%20to%20%7B%7BSolve%7D%7D%20the%20%7B%7BElectric%20Vehicle%20Routing%20Problem%7D%7D%20with%20%7B%7BSimultaneous%20Pickup%7D%7D%20and%20%7B%7BDelivery%7D%7D%7D%2C%0A%20%20author%20%3D%20%7BYilmaz%2C%20Y.%20and%20Kalayci%2C%20C.B.%7D%2C%0A%20%20year%20%3D%20%7B2022%7D%2C%0A%20%20journal%20%3D%20%7BMathematics%7D%2C%0A%20%20volume%20%3D%20%7B10%7D%2C%0A%20%20number%20%3D%20%7B17%7D%2C%0A%20%20doi%20%3D%20%7B10.3390%2Fmath10173108%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85137755872%26doi%3D10.3390%252fmath10173108%26partnerID%3D40%26md5%3D918ea90661baf7b9d4342d02d65d19af%7D%0A%7D%0A" download="yilmazVariableNeighborhoodSearch2022.bib" aria-describedby="paper-yilmazVariableNeighborhoodSearch2022"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2021" data-search="classification of raw cow milk using information fusion framework polat, o., akçok, s.g., akbay, m.a., topaloğlu, d., arslan, s., kalayci, c.b. journal of food measurement and characterization 2021">
-            <strong>Classification of Raw Cow Milk Using Information Fusion Framework.</strong>
-            Polat, O., Akçok, S.G., Akbay, M.A., Topaloğlu, D., Arslan, S., Kalayci, C.B.
-            <em>Journal of Food Measurement and Characterization</em>, 2021. <a href="https://doi.org/10.1007/s11694-021-01076-5" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2022" data-doi="10.3390/app12031014">
+            <span class="year">2022</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-akbayVariableNeighborhoodSearch2022"><a href="https://doi.org/10.3390/app12031014" target="_blank" rel="noreferrer">Variable Neighborhood Search for the Two-Echelon Electric Vehicle Routing Problem with Time Windows</a></div>
+              <div class="byline">M. A. Akbay, <strong>C. B. Kalayci</strong>, C. Blum, O. Polat</div>
+              <em class="venue">Applied Sciences (Switzerland)</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.3390/app12031014" target="_blank" rel="noreferrer" aria-describedby="paper-akbayVariableNeighborhoodSearch2022">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BakbayVariableNeighborhoodSearch2022%2C%0A%20%20title%20%3D%20%7BVariable%20%7B%7BNeighborhood%20Search%7D%7D%20for%20the%20%7B%7BTwo-Echelon%20Electric%20Vehicle%20Routing%20Problem%7D%7D%20with%20%7B%7BTime%20Windows%7D%7D%7D%2C%0A%20%20author%20%3D%20%7BAkbay%2C%20M.A.%20and%20Kalayci%2C%20C.B.%20and%20Blum%2C%20C.%20and%20Polat%2C%20O.%7D%2C%0A%20%20year%20%3D%20%7B2022%7D%2C%0A%20%20journal%20%3D%20%7BApplied%20Sciences%20(Switzerland)%7D%2C%0A%20%20volume%20%3D%20%7B12%7D%2C%0A%20%20number%20%3D%20%7B3%7D%2C%0A%20%20doi%20%3D%20%7B10.3390%2Fapp12031014%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85123100138%26doi%3D10.3390%252fapp12031014%26partnerID%3D40%26md5%3De35f574624623131b79246b73a5a8c9c%7D%0A%7D%0A" download="akbayVariableNeighborhoodSearch2022.bib" aria-describedby="paper-akbayVariableNeighborhoodSearch2022"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2020" data-search="a parallel variable neighborhood search algorithm with quadratic programming for cardinality constrained portfolio optimization akbay, m.a., kalayci, c.b., polat, o. knowledge-based systems 2020">
-            <strong>A Parallel Variable Neighborhood Search Algorithm with Quadratic Programming for Cardinality Constrained Portfolio Optimization.</strong>
-            Akbay, M.A., Kalayci, C.B., Polat, O.
-            <em>Knowledge-Based Systems</em>, 2020. <a href="https://doi.org/10.1016/j.knosys.2020.105944" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2021" data-doi="10.1007/978-3-030-68520-1_3">
+            <span class="year">2021</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-akbayVariableNeighborhoodSearch2021"><a href="https://doi.org/10.1007/978-3-030-68520-1_3" target="_blank" rel="noreferrer">A Variable Neighborhood Search Algorithm for Cost-Balanced Travelling Salesman Problem</a></div>
+              <div class="byline">M. A. Akbay, <strong>C. B. Kalayci</strong></div>
+              <em class="venue">Advances in Intelligent Systems and Computing</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1007/978-3-030-68520-1_3" target="_blank" rel="noreferrer" aria-describedby="paper-akbayVariableNeighborhoodSearch2021">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BakbayVariableNeighborhoodSearch2021%2C%0A%20%20title%20%3D%20%7BA%20%7B%7BVariable%20Neighborhood%20Search%20Algorithm%7D%7D%20for%20%7B%7BCost-Balanced%20Travelling%20Salesman%20Problem%7D%7D%7D%2C%0A%20%20author%20%3D%20%7BAkbay%2C%20M.A.%20and%20Kalayci%2C%20C.B.%7D%2C%0A%20%20year%20%3D%20%7B2021%7D%2C%0A%20%20volume%20%3D%20%7B1332%20AIST%7D%2C%0A%20%20pages%20%3D%20%7B23--36%7D%2C%0A%20%20doi%20%3D%20%7B10.1007%2F978-3-030-68520-1_3%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85105927222%26doi%3D10.1007%252f978-3-030-68520-1_3%26partnerID%3D40%26md5%3Dae82c24ae35821d5d0907726e242945e%7D%2C%0A%20%20booktitle%20%3D%20%7BAdvances%20in%20%7B%7BIntelligent%20Systems%7D%7D%20and%20%7B%7BComputing%7D%7D%7D%0A%7D%0A" download="akbayVariableNeighborhoodSearch2021.bib" aria-describedby="paper-akbayVariableNeighborhoodSearch2021"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2020" data-search="an efficient hybrid metaheuristic algorithm for cardinality constrained portfolio optimization kalayci, c.b., polat, o., akbay, m.a. swarm and evolutionary computation 2020">
-            <strong>An Efficient Hybrid Metaheuristic Algorithm for Cardinality Constrained Portfolio Optimization.</strong>
-            Kalayci, C.B., Polat, O., Akbay, M.A.
-            <em>Swarm and Evolutionary Computation</em>, 2020. <a href="https://doi.org/10.1016/j.swevo.2020.100662" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2021" data-doi="10.1007/s11694-021-01076-5">
+            <span class="year">2021</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-polatClassificationRawCow2021"><a href="https://doi.org/10.1007/s11694-021-01076-5" target="_blank" rel="noreferrer">Classification of Raw Cow Milk Using Information Fusion Framework</a></div>
+              <div class="byline">O. Polat, S. G. Akçok, M. A. Akbay, D. Topaloğlu, S. Arslan, <strong>C. B. Kalayci</strong></div>
+              <em class="venue">Journal of Food Measurement and Characterization</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1007/s11694-021-01076-5" target="_blank" rel="noreferrer" aria-describedby="paper-polatClassificationRawCow2021">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BpolatClassificationRawCow2021%2C%0A%20%20title%20%3D%20%7BClassification%20of%20Raw%20Cow%20Milk%20Using%20Information%20Fusion%20Framework%7D%2C%0A%20%20author%20%3D%20%7BPolat%2C%20O.%20and%20Ak%C3%A7ok%2C%20S.G.%20and%20Akbay%2C%20M.A.%20and%20Topalo%C4%9Flu%2C%20D.%20and%20Arslan%2C%20S.%20and%20Kalayci%2C%20C.B.%7D%2C%0A%20%20year%20%3D%20%7B2021%7D%2C%0A%20%20journal%20%3D%20%7BJournal%20of%20Food%20Measurement%20and%20Characterization%7D%2C%0A%20%20volume%20%3D%20%7B15%7D%2C%0A%20%20number%20%3D%20%7B6%7D%2C%0A%20%20pages%20%3D%20%7B5113--5130%7D%2C%0A%20%20doi%20%3D%20%7B10.1007%2Fs11694-021-01076-5%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85111500025%26doi%3D10.1007%252fs11694-021-01076-5%26partnerID%3D40%26md5%3D1091d734f5bd1e26810f370aacf53b91%7D%0A%7D%0A" download="polatClassificationRawCow2021.bib" aria-describedby="paper-polatClassificationRawCow2021"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2020" data-search="responsible &amp; sustainable manufacturing gupta, s.m., güngör, a., govindan, k., özceylan, e., kalaycı, c.b., piplani, r. international journal of production research 2020">
-            <strong>Responsible &amp; Sustainable Manufacturing.</strong>
-            Gupta, S.M., Güngör, A., Govindan, K., Özceylan, E., Kalaycı, C.B., Piplani, R.
-            <em>International Journal of Production Research</em>, 2020. <a href="https://doi.org/10.1080/00207543.2020.1841968" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2020" data-doi="10.1016/j.knosys.2020.105944">
+            <span class="year">2020</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-akbayParallelVariableNeighborhood2020"><a href="https://doi.org/10.1016/j.knosys.2020.105944" target="_blank" rel="noreferrer">A Parallel Variable Neighborhood Search Algorithm with Quadratic Programming for Cardinality Constrained Portfolio Optimization</a></div>
+              <div class="byline">M. A. Akbay, <strong>C. B. Kalayci</strong>, O. Polat</div>
+              <em class="venue">Knowledge-Based Systems</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.knosys.2020.105944" target="_blank" rel="noreferrer" aria-describedby="paper-akbayParallelVariableNeighborhood2020">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BakbayParallelVariableNeighborhood2020%2C%0A%20%20title%20%3D%20%7BA%20Parallel%20Variable%20Neighborhood%20Search%20Algorithm%20with%20Quadratic%20Programming%20for%20Cardinality%20Constrained%20Portfolio%20Optimization%7D%2C%0A%20%20author%20%3D%20%7BAkbay%2C%20M.A.%20and%20Kalayci%2C%20C.B.%20and%20Polat%2C%20O.%7D%2C%0A%20%20year%20%3D%20%7B2020%7D%2C%0A%20%20journal%20%3D%20%7BKnowledge-Based%20Systems%7D%2C%0A%20%20volume%20%3D%20%7B198%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.knosys.2020.105944%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85083714911%26doi%3D10.1016%252fj.knosys.2020.105944%26partnerID%3D40%26md5%3D44a61222f92d5495dde07cd827ca2b07%7D%0A%7D%0A" download="akbayParallelVariableNeighborhood2020.bib" aria-describedby="paper-akbayParallelVariableNeighborhood2020"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2020" data-search="soft computing methods for fatigue life estimation: a review of the current state and future trends kalayci, c.b., karagoz, s., karakas, ö. fatigue and fracture of engineering materials and structures 2020">
-            <strong>Soft Computing Methods for Fatigue Life Estimation: A Review of the Current State and Future Trends.</strong>
-            Kalayci, C.B., Karagoz, S., Karakas, Ö.
-            <em>Fatigue and Fracture of Engineering Materials and Structures</em>, 2020. <a href="https://doi.org/10.1111/ffe.13343" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2020" data-doi="10.1016/j.swevo.2020.100662">
+            <span class="year">2020</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciEfficientHybridMetaheuristic2020"><a href="https://doi.org/10.1016/j.swevo.2020.100662" target="_blank" rel="noreferrer">An Efficient Hybrid Metaheuristic Algorithm for Cardinality Constrained Portfolio Optimization</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, O. Polat, M. A. Akbay</div>
+              <em class="venue">Swarm and Evolutionary Computation</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.swevo.2020.100662" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciEfficientHybridMetaheuristic2020">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciEfficientHybridMetaheuristic2020%2C%0A%20%20title%20%3D%20%7BAn%20Efficient%20Hybrid%20Metaheuristic%20Algorithm%20for%20Cardinality%20Constrained%20Portfolio%20Optimization%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Polat%2C%20O.%20and%20Akbay%2C%20M.A.%7D%2C%0A%20%20year%20%3D%20%7B2020%7D%2C%0A%20%20journal%20%3D%20%7BSwarm%20and%20Evolutionary%20Computation%7D%2C%0A%20%20volume%20%3D%20%7B54%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.swevo.2020.100662%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85079283313%26doi%3D10.1016%252fj.swevo.2020.100662%26partnerID%3D40%26md5%3Da8fe3fa18c51d7dda5640fd477e25153%7D%0A%7D%0A" download="kalayciEfficientHybridMetaheuristic2020.bib" aria-describedby="paper-kalayciEfficientHybridMetaheuristic2020"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2019" data-search="a comprehensive review of deterministic models and applications for mean-variance portfolio optimization kalayci, c.b., ertenlice, o., akbay, m.a. expert systems with applications 2019">
-            <strong>A Comprehensive Review of Deterministic Models and Applications for Mean-Variance Portfolio Optimization.</strong>
-            Kalayci, C.B., Ertenlice, O., Akbay, M.A.
-            <em>Expert Systems with Applications</em>, 2019. <a href="https://doi.org/10.1016/j.eswa.2019.02.011" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2020" data-doi="10.1080/00207543.2020.1841968">
+            <span class="year">2020</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-guptaResponsibleSustainableManufacturing2020"><a href="https://doi.org/10.1080/00207543.2020.1841968" target="_blank" rel="noreferrer">Responsible &amp; Sustainable Manufacturing</a></div>
+              <div class="byline">S. M. Gupta, A. Güngör, K. Govindan, E. Özceylan, <strong>C. B. Kalaycı</strong>, R. Piplani</div>
+              <em class="venue">International Journal of Production Research</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1080/00207543.2020.1841968" target="_blank" rel="noreferrer" aria-describedby="paper-guptaResponsibleSustainableManufacturing2020">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BguptaResponsibleSustainableManufacturing2020%2C%0A%20%20title%20%3D%20%7BResponsible%20%5C%26%20Sustainable%20Manufacturing%7D%2C%0A%20%20author%20%3D%20%7BGupta%2C%20S.M.%20and%20G%C3%BCng%C3%B6r%2C%20A.%20and%20Govindan%2C%20K.%20and%20%C3%96zceylan%2C%20E.%20and%20Kalayc%C4%B1%2C%20C.B.%20and%20Piplani%2C%20R.%7D%2C%0A%20%20year%20%3D%20%7B2020%7D%2C%0A%20%20journal%20%3D%20%7BInternational%20Journal%20of%20Production%20Research%7D%2C%0A%20%20volume%20%3D%20%7B58%7D%2C%0A%20%20number%20%3D%20%7B23%7D%2C%0A%20%20pages%20%3D%20%7B7181--7182%7D%2C%0A%20%20doi%20%3D%20%7B10.1080%2F00207543.2020.1841968%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85096228414%26doi%3D10.1080%252f00207543.2020.1841968%26partnerID%3D40%26md5%3D31f9fc39f9a37ffce81054ba7ffaf9c0%7D%0A%7D%0A" download="guptaResponsibleSustainableManufacturing2020.bib" aria-describedby="paper-guptaResponsibleSustainableManufacturing2020"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2019" data-search="bee colony intelligence in fatigue life estimation of simulated magnesium alloy welds kalayci, c.b., karagöz, s., karakaş, ö. international journal of fatigue 2019">
-            <strong>Bee Colony Intelligence in Fatigue Life Estimation of Simulated Magnesium Alloy Welds.</strong>
-            Kalayci, C.B., Karagöz, S., Karakaş, Ö.
-            <em>International Journal of Fatigue</em>, 2019. <a href="https://doi.org/10.1016/j.ijfatigue.2019.05.032" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2020" data-doi="10.1111/ffe.13343">
+            <span class="year">2020</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciSoftComputingMethods2020"><a href="https://doi.org/10.1111/ffe.13343" target="_blank" rel="noreferrer">Soft Computing Methods for Fatigue Life Estimation: A Review of the Current State and Future Trends</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, S. Karagoz, Ö. Karakas</div>
+              <em class="venue">Fatigue and Fracture of Engineering Materials and Structures</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1111/ffe.13343" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciSoftComputingMethods2020">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciSoftComputingMethods2020%2C%0A%20%20title%20%3D%20%7BSoft%20Computing%20Methods%20for%20Fatigue%20Life%20Estimation%3A%20%7B%7BA%7D%7D%20Review%20of%20the%20Current%20State%20and%20Future%20Trends%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Karagoz%2C%20S.%20and%20Karakas%2C%20%C3%96.%7D%2C%0A%20%20year%20%3D%20%7B2020%7D%2C%0A%20%20journal%20%3D%20%7BFatigue%20and%20Fracture%20of%20Engineering%20Materials%20and%20Structures%7D%2C%0A%20%20volume%20%3D%20%7B43%7D%2C%0A%20%20number%20%3D%20%7B12%7D%2C%0A%20%20pages%20%3D%20%7B2763--2785%7D%2C%0A%20%20doi%20%3D%20%7B10.1111%2Fffe.13343%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85090301423%26doi%3D10.1111%252fffe.13343%26partnerID%3D40%26md5%3D03cbd48dad0dacc0f537eeeab4db4892%7D%0A%7D%0A" download="kalayciSoftComputingMethods2020.bib" aria-describedby="paper-kalayciSoftComputingMethods2020"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2019" data-search="disassembly line balancing problem: a review of the state of the art and future directions özceylan, e., kalayci, c.b., güngör, a., gupta, s.m. international journal of production research 2019">
-            <strong>Disassembly Line Balancing Problem: A Review of the State of the Art and Future Directions.</strong>
-            Özceylan, E., Kalayci, C.B., Güngör, A., Gupta, S.M.
-            <em>International Journal of Production Research</em>, 2019. <a href="https://doi.org/10.1080/00207543.2018.1428775" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2019" data-doi="10.1016/j.eswa.2019.02.011">
+            <span class="year">2019</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciComprehensiveReviewDeterministic2019"><a href="https://doi.org/10.1016/j.eswa.2019.02.011" target="_blank" rel="noreferrer">A Comprehensive Review of Deterministic Models and Applications for Mean-Variance Portfolio Optimization</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, O. Ertenlice, M. A. Akbay</div>
+              <em class="venue">Expert Systems with Applications</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.eswa.2019.02.011" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciComprehensiveReviewDeterministic2019">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciComprehensiveReviewDeterministic2019%2C%0A%20%20title%20%3D%20%7BA%20Comprehensive%20Review%20of%20Deterministic%20Models%20and%20Applications%20for%20Mean-Variance%20Portfolio%20Optimization%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Ertenlice%2C%20O.%20and%20Akbay%2C%20M.A.%7D%2C%0A%20%20year%20%3D%20%7B2019%7D%2C%0A%20%20journal%20%3D%20%7BExpert%20Systems%20with%20Applications%7D%2C%0A%20%20volume%20%3D%20%7B125%7D%2C%0A%20%20pages%20%3D%20%7B345--368%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.eswa.2019.02.011%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85061450992%26doi%3D10.1016%252fj.eswa.2019.02.011%26partnerID%3D40%26md5%3Dfbd19dd691096412b7e10efa60b322d5%7D%0A%7D%0A" download="kalayciComprehensiveReviewDeterministic2019.bib" aria-describedby="paper-kalayciComprehensiveReviewDeterministic2019"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2018" data-search="a survey of swarm intelligence for portfolio optimization: algorithms and applications ertenlice, o., kalayci, c.b. swarm and evolutionary computation 2018">
-            <strong>A Survey of Swarm Intelligence for Portfolio Optimization: Algorithms and Applications.</strong>
-            Ertenlice, O., Kalayci, C.B.
-            <em>Swarm and Evolutionary Computation</em>, 2018. <a href="https://doi.org/10.1016/j.swevo.2018.01.009" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2019" data-doi="10.1016/j.ijfatigue.2019.05.032">
+            <span class="year">2019</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciBeeColonyIntelligence2019"><a href="https://doi.org/10.1016/j.ijfatigue.2019.05.032" target="_blank" rel="noreferrer">Bee Colony Intelligence in Fatigue Life Estimation of Simulated Magnesium Alloy Welds</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, S. Karagöz, Ö. Karakaş</div>
+              <em class="venue">International Journal of Fatigue</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.ijfatigue.2019.05.032" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciBeeColonyIntelligence2019">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciBeeColonyIntelligence2019%2C%0A%20%20title%20%3D%20%7BBee%20Colony%20Intelligence%20in%20Fatigue%20Life%20Estimation%20of%20Simulated%20Magnesium%20Alloy%20Welds%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Karag%C3%B6z%2C%20S.%20and%20Karaka%C5%9F%2C%20%C3%96.%7D%2C%0A%20%20year%20%3D%20%7B2019%7D%2C%0A%20%20journal%20%3D%20%7BInternational%20Journal%20of%20Fatigue%7D%2C%0A%20%20volume%20%3D%20%7B127%7D%2C%0A%20%20pages%20%3D%20%7B36--44%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.ijfatigue.2019.05.032%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85066474093%26doi%3D10.1016%252fj.ijfatigue.2019.05.032%26partnerID%3D40%26md5%3D6995130810c5f74d3c47d6b865cc16ec%7D%0A%7D%0A" download="kalayciBeeColonyIntelligence2019.bib" aria-describedby="paper-kalayciBeeColonyIntelligence2019"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2017" data-search="an artificial bee colony algorithm with feasibility enforcement and infeasibility toleration procedures for cardinality constrained portfolio optimization kalayci, c.b., ertenlice, o., akyer, h., aygoren, h. expert systems with applications 2017">
-            <strong>An Artificial Bee Colony Algorithm with Feasibility Enforcement and Infeasibility Toleration Procedures for Cardinality Constrained Portfolio Optimization.</strong>
-            Kalayci, C.B., Ertenlice, O., Akyer, H., Aygoren, H.
-            <em>Expert Systems with Applications</em>, 2017. <a href="https://doi.org/10.1016/j.eswa.2017.05.018" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2019" data-doi="10.1080/00207543.2018.1428775">
+            <span class="year">2019</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-ozceylanDisassemblyLineBalancing2019"><a href="https://doi.org/10.1080/00207543.2018.1428775" target="_blank" rel="noreferrer">Disassembly Line Balancing Problem: A Review of the State of the Art and Future Directions</a></div>
+              <div class="byline">E. Özceylan, <strong>C. B. Kalayci</strong>, A. Güngör, S. M. Gupta</div>
+              <em class="venue">International Journal of Production Research</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1080/00207543.2018.1428775" target="_blank" rel="noreferrer" aria-describedby="paper-ozceylanDisassemblyLineBalancing2019">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BozceylanDisassemblyLineBalancing2019%2C%0A%20%20title%20%3D%20%7BDisassembly%20Line%20Balancing%20Problem%3A%20A%20Review%20of%20the%20State%20of%20the%20Art%20and%20Future%20Directions%7D%2C%0A%20%20author%20%3D%20%7B%C3%96zceylan%2C%20E.%20and%20Kalayci%2C%20C.B.%20and%20G%C3%BCng%C3%B6r%2C%20A.%20and%20Gupta%2C%20S.M.%7D%2C%0A%20%20year%20%3D%20%7B2019%7D%2C%0A%20%20journal%20%3D%20%7BInternational%20Journal%20of%20Production%20Research%7D%2C%0A%20%20volume%20%3D%20%7B57%7D%2C%0A%20%20number%20%3D%20%7B15-16%7D%2C%0A%20%20pages%20%3D%20%7B4805--4827%7D%2C%0A%20%20doi%20%3D%20%7B10.1080%2F00207543.2018.1428775%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85041125327%26doi%3D10.1080%252f00207543.2018.1428775%26partnerID%3D40%26md5%3D87b77da99e0d3b1be7122240849b464c%7D%0A%7D%0A" download="ozceylanDisassemblyLineBalancing2019.bib" aria-describedby="paper-ozceylanDisassemblyLineBalancing2019"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2016" data-search="a hybrid genetic algorithm for sequence-dependent disassembly line balancing problem kalayci, c.b., polat, o., gupta, s.m. annals of operations research 2016">
-            <strong>A Hybrid Genetic Algorithm for Sequence-Dependent Disassembly Line Balancing Problem.</strong>
-            Kalayci, C.B., Polat, O., Gupta, S.M.
-            <em>Annals of Operations Research</em>, 2016. <a href="https://doi.org/10.1007/s10479-014-1641-3" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2018" data-doi="10.1016/j.swevo.2018.01.009">
+            <span class="year">2018</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-ertenliceSurveySwarmIntelligence2018"><a href="https://doi.org/10.1016/j.swevo.2018.01.009" target="_blank" rel="noreferrer">A Survey of Swarm Intelligence for Portfolio Optimization: Algorithms and Applications</a></div>
+              <div class="byline">O. Ertenlice, <strong>C. B. Kalayci</strong></div>
+              <em class="venue">Swarm and Evolutionary Computation</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.swevo.2018.01.009" target="_blank" rel="noreferrer" aria-describedby="paper-ertenliceSurveySwarmIntelligence2018">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BertenliceSurveySwarmIntelligence2018%2C%0A%20%20title%20%3D%20%7BA%20Survey%20of%20Swarm%20Intelligence%20for%20Portfolio%20Optimization%3A%20%7B%7BAlgorithms%7D%7D%20and%20Applications%7D%2C%0A%20%20author%20%3D%20%7BErtenlice%2C%20O.%20and%20Kalayci%2C%20C.B.%7D%2C%0A%20%20year%20%3D%20%7B2018%7D%2C%0A%20%20journal%20%3D%20%7BSwarm%20and%20Evolutionary%20Computation%7D%2C%0A%20%20volume%20%3D%20%7B39%7D%2C%0A%20%20pages%20%3D%20%7B36--52%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.swevo.2018.01.009%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85041686965%26doi%3D10.1016%252fj.swevo.2018.01.009%26partnerID%3D40%26md5%3D2230e4d1854b364687eaeb8436a4005a%7D%0A%7D%0A" download="ertenliceSurveySwarmIntelligence2018.bib" aria-describedby="paper-ertenliceSurveySwarmIntelligence2018"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2016" data-search="a two-phase variable neighbourhood search algorithm for assembly line worker assignment and balancing problem type-ii: an industrial case study polat, o., kalayci, c.b., mutlu, o., gupta, s.m. international journal of production research 2016">
-            <strong>A Two-Phase Variable Neighbourhood Search Algorithm for Assembly Line Worker Assignment and Balancing Problem Type-II: An Industrial Case Study.</strong>
-            Polat, O., Kalayci, C.B., Mutlu, O., Gupta, S.M.
-            <em>International Journal of Production Research</em>, 2016. <a href="https://doi.org/10.1080/00207543.2015.1055344" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2017" data-doi="10.1016/j.eswa.2017.05.018">
+            <span class="year">2017</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciArtificialBeeColony2017"><a href="https://doi.org/10.1016/j.eswa.2017.05.018" target="_blank" rel="noreferrer">An Artificial Bee Colony Algorithm with Feasibility Enforcement and Infeasibility Toleration Procedures for Cardinality Constrained Portfolio Optimization</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, O. Ertenlice, H. Akyer, H. Aygoren</div>
+              <em class="venue">Expert Systems with Applications</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.eswa.2017.05.018" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciArtificialBeeColony2017">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciArtificialBeeColony2017%2C%0A%20%20title%20%3D%20%7BAn%20Artificial%20Bee%20Colony%20Algorithm%20with%20Feasibility%20Enforcement%20and%20Infeasibility%20Toleration%20Procedures%20for%20Cardinality%20Constrained%20Portfolio%20Optimization%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Ertenlice%2C%20O.%20and%20Akyer%2C%20H.%20and%20Aygoren%2C%20H.%7D%2C%0A%20%20year%20%3D%20%7B2017%7D%2C%0A%20%20journal%20%3D%20%7BExpert%20Systems%20with%20Applications%7D%2C%0A%20%20volume%20%3D%20%7B85%7D%2C%0A%20%20pages%20%3D%20%7B61--75%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.eswa.2017.05.018%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-85019583626%26doi%3D10.1016%252fj.eswa.2017.05.018%26partnerID%3D40%26md5%3Df9fd9b35ba4d328b5cc56d2c29777b5b%7D%0A%7D%0A" download="kalayciArtificialBeeColony2017.bib" aria-describedby="paper-kalayciArtificialBeeColony2017"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2016" data-search="an ant colony system empowered variable neighborhood search algorithm for the vehicle routing problem with simultaneous pickup and delivery kalayci, c.b., kaya, c. expert systems with applications 2016">
-            <strong>An Ant Colony System Empowered Variable Neighborhood Search Algorithm for the Vehicle Routing Problem with Simultaneous Pickup and Delivery.</strong>
-            Kalayci, C.B., Kaya, C.
-            <em>Expert Systems with Applications</em>, 2016. <a href="https://doi.org/10.1016/j.eswa.2016.09.017" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2016" data-doi="10.1007/s10479-014-1641-3">
+            <span class="year">2016</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciHybridGeneticAlgorithm2016"><a href="https://doi.org/10.1007/s10479-014-1641-3" target="_blank" rel="noreferrer">A Hybrid Genetic Algorithm for Sequence-Dependent Disassembly Line Balancing Problem</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, O. Polat, S. M. Gupta</div>
+              <em class="venue">Annals of Operations Research</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1007/s10479-014-1641-3" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciHybridGeneticAlgorithm2016">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciHybridGeneticAlgorithm2016%2C%0A%20%20title%20%3D%20%7BA%20Hybrid%20Genetic%20Algorithm%20for%20Sequence-Dependent%20Disassembly%20Line%20Balancing%20Problem%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Polat%2C%20O.%20and%20Gupta%2C%20S.M.%7D%2C%0A%20%20year%20%3D%20%7B2016%7D%2C%0A%20%20journal%20%3D%20%7BAnnals%20of%20Operations%20Research%7D%2C%0A%20%20volume%20%3D%20%7B242%7D%2C%0A%20%20number%20%3D%20%7B2%7D%2C%0A%20%20pages%20%3D%20%7B321--354%7D%2C%0A%20%20doi%20%3D%20%7B10.1007%2Fs10479-014-1641-3%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84902301531%26doi%3D10.1007%252fs10479-014-1641-3%26partnerID%3D40%26md5%3D0343e881ad58317e67107cc6c6360e70%7D%0A%7D%0A" download="kalayciHybridGeneticAlgorithm2016.bib" aria-describedby="paper-kalayciHybridGeneticAlgorithm2016"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2015" data-search="a perturbation based variable neighborhood search heuristic for solving the vehicle routing problem with simultaneous pickup and delivery with time limit polat, o., kalayci, c.b., kulak, o., günther, h.-o. european journal of operational research 2015">
-            <strong>A Perturbation Based Variable Neighborhood Search Heuristic for Solving the Vehicle Routing Problem with Simultaneous Pickup and Delivery with Time Limit.</strong>
-            Polat, O., Kalayci, C.B., Kulak, O., Günther, H.-O.
-            <em>European Journal of Operational Research</em>, 2015. <a href="https://doi.org/10.1016/j.ejor.2014.10.010" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2016" data-doi="10.1080/00207543.2015.1055344">
+            <span class="year">2016</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-polatTwophaseVariableNeighbourhood2016"><a href="https://doi.org/10.1080/00207543.2015.1055344" target="_blank" rel="noreferrer">A Two-Phase Variable Neighbourhood Search Algorithm for Assembly Line Worker Assignment and Balancing Problem Type-II: An Industrial Case Study</a></div>
+              <div class="byline">O. Polat, <strong>C. B. Kalayci</strong>, O. Mutlu, S. M. Gupta</div>
+              <em class="venue">International Journal of Production Research</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1080/00207543.2015.1055344" target="_blank" rel="noreferrer" aria-describedby="paper-polatTwophaseVariableNeighbourhood2016">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BpolatTwophaseVariableNeighbourhood2016%2C%0A%20%20title%20%3D%20%7BA%20Two-Phase%20Variable%20Neighbourhood%20Search%20Algorithm%20for%20Assembly%20Line%20Worker%20Assignment%20and%20Balancing%20Problem%20Type-%7B%7BII%7D%7D%3A%20%7B%7BAn%7D%7D%20Industrial%20Case%20Study%7D%2C%0A%20%20author%20%3D%20%7BPolat%2C%20O.%20and%20Kalayci%2C%20C.B.%20and%20Mutlu%2C%20O.%20and%20Gupta%2C%20S.M.%7D%2C%0A%20%20year%20%3D%20%7B2016%7D%2C%0A%20%20journal%20%3D%20%7BInternational%20Journal%20of%20Production%20Research%7D%2C%0A%20%20volume%20%3D%20%7B54%7D%2C%0A%20%20number%20%3D%20%7B3%7D%2C%0A%20%20pages%20%3D%20%7B722--741%7D%2C%0A%20%20doi%20%3D%20%7B10.1080%2F00207543.2015.1055344%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84959140999%26doi%3D10.1080%252f00207543.2015.1055344%26partnerID%3D40%26md5%3D23e37754e681501f9ed70f3a94529725%7D%0A%7D%0A" download="polatTwophaseVariableNeighbourhood2016.bib" aria-describedby="paper-polatTwophaseVariableNeighbourhood2016"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2015" data-search="a variable neighbourhood search algorithm for disassembly lines kalayci, c.b., polat, o., gupta, s.m. journal of manufacturing technology management 2015">
-            <strong>A Variable Neighbourhood Search Algorithm for Disassembly Lines.</strong>
-            Kalayci, C.B., Polat, O., Gupta, S.M.
-            <em>Journal of Manufacturing Technology Management</em>, 2015. <a href="https://doi.org/10.1108/JMTM-11-2013-0168" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2016" data-doi="10.1016/j.eswa.2016.09.017">
+            <span class="year">2016</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciAntColonySystem2016"><a href="https://doi.org/10.1016/j.eswa.2016.09.017" target="_blank" rel="noreferrer">An Ant Colony System Empowered Variable Neighborhood Search Algorithm for the Vehicle Routing Problem with Simultaneous Pickup and Delivery</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, C. Kaya</div>
+              <em class="venue">Expert Systems with Applications</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.eswa.2016.09.017" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciAntColonySystem2016">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciAntColonySystem2016%2C%0A%20%20title%20%3D%20%7BAn%20Ant%20Colony%20System%20Empowered%20Variable%20Neighborhood%20Search%20Algorithm%20for%20the%20Vehicle%20Routing%20Problem%20with%20Simultaneous%20Pickup%20and%20Delivery%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Kaya%2C%20C.%7D%2C%0A%20%20year%20%3D%20%7B2016%7D%2C%0A%20%20journal%20%3D%20%7BExpert%20Systems%20with%20Applications%7D%2C%0A%20%20volume%20%3D%20%7B66%7D%2C%0A%20%20pages%20%3D%20%7B163--175%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.eswa.2016.09.017%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84987933749%26doi%3D10.1016%252fj.eswa.2016.09.017%26partnerID%3D40%26md5%3Da9a2ef67d4a4397e0ea2d6dff0796f02%7D%0A%7D%0A" download="kalayciAntColonySystem2016.bib" aria-describedby="paper-kalayciAntColonySystem2016"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2015" data-search="multi-objective fuzzy disassembly line balancing using a hybrid discrete artificial bee colony algorithm kalayci, c.b., hancilar, a., gungor, a., gupta, s.m. journal of manufacturing systems 2015">
-            <strong>Multi-Objective Fuzzy Disassembly Line Balancing Using a Hybrid Discrete Artificial Bee Colony Algorithm.</strong>
-            Kalayci, C.B., Hancilar, A., Gungor, A., Gupta, S.M.
-            <em>Journal of Manufacturing Systems</em>, 2015. <a href="https://doi.org/10.1016/j.jmsy.2014.11.015" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2015" data-doi="10.1016/j.ejor.2014.10.010">
+            <span class="year">2015</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-polatPerturbationBasedVariable2015"><a href="https://doi.org/10.1016/j.ejor.2014.10.010" target="_blank" rel="noreferrer">A Perturbation Based Variable Neighborhood Search Heuristic for Solving the Vehicle Routing Problem with Simultaneous Pickup and Delivery with Time Limit</a></div>
+              <div class="byline">O. Polat, <strong>C. B. Kalayci</strong>, O. Kulak, H.-O. Günther</div>
+              <em class="venue">European Journal of Operational Research</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.ejor.2014.10.010" target="_blank" rel="noreferrer" aria-describedby="paper-polatPerturbationBasedVariable2015">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BpolatPerturbationBasedVariable2015%2C%0A%20%20title%20%3D%20%7BA%20Perturbation%20Based%20Variable%20Neighborhood%20Search%20Heuristic%20for%20Solving%20the%20%7B%7BVehicle%20Routing%20Problem%7D%7D%20with%20%7B%7BSimultaneous%20Pickup%7D%7D%20and%20%7B%7BDelivery%7D%7D%20with%20%7B%7BTime%20Limit%7D%7D%7D%2C%0A%20%20author%20%3D%20%7BPolat%2C%20O.%20and%20Kalayci%2C%20C.B.%20and%20Kulak%2C%20O.%20and%20G%C3%BCnther%2C%20H.-O.%7D%2C%0A%20%20year%20%3D%20%7B2015%7D%2C%0A%20%20journal%20%3D%20%7BEuropean%20Journal%20of%20Operational%20Research%7D%2C%0A%20%20volume%20%3D%20%7B242%7D%2C%0A%20%20number%20%3D%20%7B2%7D%2C%0A%20%20pages%20%3D%20%7B369--382%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.ejor.2014.10.010%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84920673949%26doi%3D10.1016%252fj.ejor.2014.10.010%26partnerID%3D40%26md5%3Da7528af5b3c6f6de628b6b58fde2af15%7D%0A%7D%0A" download="polatPerturbationBasedVariable2015.bib" aria-describedby="paper-polatPerturbationBasedVariable2015"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2014" data-search="a tabu search algorithm for balancing a sequence-dependent disassembly line kalayci, c.b., gupta, s.m. production planning and control 2014">
-            <strong>A Tabu Search Algorithm for Balancing a Sequence-Dependent Disassembly Line.</strong>
-            Kalayci, C.B., Gupta, S.M.
-            <em>Production Planning and Control</em>, 2014. <a href="https://doi.org/10.1080/09537287.2013.782949" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2015" data-doi="10.1108/JMTM-11-2013-0168">
+            <span class="year">2015</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciVariableNeighbourhoodSearch2015"><a href="https://doi.org/10.1108/JMTM-11-2013-0168" target="_blank" rel="noreferrer">A Variable Neighbourhood Search Algorithm for Disassembly Lines</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, O. Polat, S. M. Gupta</div>
+              <em class="venue">Journal of Manufacturing Technology Management</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1108/JMTM-11-2013-0168" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciVariableNeighbourhoodSearch2015">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciVariableNeighbourhoodSearch2015%2C%0A%20%20title%20%3D%20%7BA%20Variable%20Neighbourhood%20Search%20Algorithm%20for%20Disassembly%20Lines%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Polat%2C%20O.%20and%20Gupta%2C%20S.M.%7D%2C%0A%20%20year%20%3D%20%7B2015%7D%2C%0A%20%20journal%20%3D%20%7BJournal%20of%20Manufacturing%20Technology%20Management%7D%2C%0A%20%20volume%20%3D%20%7B26%7D%2C%0A%20%20number%20%3D%20%7B2%7D%2C%0A%20%20pages%20%3D%20%7B182--194%7D%2C%0A%20%20doi%20%3D%20%7B10.1108%2FJMTM-11-2013-0168%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84923648548%26doi%3D10.1108%252fJMTM-11-2013-0168%26partnerID%3D40%26md5%3D54359a187213d560ee0351ce5e59a228%7D%0A%7D%0A" download="kalayciVariableNeighbourhoodSearch2015.bib" aria-describedby="paper-kalayciVariableNeighbourhoodSearch2015"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2013" data-search="a particle swarm optimization algorithm with neighborhood-based mutation for sequence-dependent disassembly line balancing problem kalayci, c.b., gupta, s.m. international journal of advanced manufacturing technology 2013">
-            <strong>A Particle Swarm Optimization Algorithm with Neighborhood-Based Mutation for Sequence-Dependent Disassembly Line Balancing Problem.</strong>
-            Kalayci, C.B., Gupta, S.M.
-            <em>International Journal of Advanced Manufacturing Technology</em>, 2013. <a href="https://doi.org/10.1007/s00170-013-4990-1" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2015" data-doi="10.1016/j.jmsy.2014.11.015">
+            <span class="year">2015</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciMultiobjectiveFuzzyDisassembly2015"><a href="https://doi.org/10.1016/j.jmsy.2014.11.015" target="_blank" rel="noreferrer">Multi-Objective Fuzzy Disassembly Line Balancing Using a Hybrid Discrete Artificial Bee Colony Algorithm</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, A. Hancilar, A. Gungor, S. M. Gupta</div>
+              <em class="venue">Journal of Manufacturing Systems</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.jmsy.2014.11.015" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciMultiobjectiveFuzzyDisassembly2015">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciMultiobjectiveFuzzyDisassembly2015%2C%0A%20%20title%20%3D%20%7BMulti-Objective%20Fuzzy%20Disassembly%20Line%20Balancing%20Using%20a%20Hybrid%20Discrete%20Artificial%20Bee%20Colony%20Algorithm%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Hancilar%2C%20A.%20and%20Gungor%2C%20A.%20and%20Gupta%2C%20S.M.%7D%2C%0A%20%20year%20%3D%20%7B2015%7D%2C%0A%20%20journal%20%3D%20%7BJournal%20of%20Manufacturing%20Systems%7D%2C%0A%20%20volume%20%3D%20%7B37%7D%2C%0A%20%20pages%20%3D%20%7B672--682%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.jmsy.2014.11.015%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84954047904%26doi%3D10.1016%252fj.jmsy.2014.11.015%26partnerID%3D40%26md5%3D574013bc0199126a05aee2f603246dab%7D%0A%7D%0A" download="kalayciMultiobjectiveFuzzyDisassembly2015.bib" aria-describedby="paper-kalayciMultiobjectiveFuzzyDisassembly2015"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2013" data-search="ant colony optimization for sequence-dependent disassembly line balancing problem kalayci, c.b., gupta, s.m. journal of manufacturing technology management 2013">
-            <strong>Ant Colony Optimization for Sequence-Dependent Disassembly Line Balancing Problem.</strong>
-            Kalayci, C.B., Gupta, S.M.
-            <em>Journal of Manufacturing Technology Management</em>, 2013. <a href="https://doi.org/10.1108/17410381311318909" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2014" data-doi="10.1080/09537287.2013.782949">
+            <span class="year">2014</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciTabuSearchAlgorithm2014"><a href="https://doi.org/10.1080/09537287.2013.782949" target="_blank" rel="noreferrer">A Tabu Search Algorithm for Balancing a Sequence-Dependent Disassembly Line</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, S. M. Gupta</div>
+              <em class="venue">Production Planning and Control</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1080/09537287.2013.782949" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciTabuSearchAlgorithm2014">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciTabuSearchAlgorithm2014%2C%0A%20%20title%20%3D%20%7BA%20Tabu%20Search%20Algorithm%20for%20Balancing%20a%20Sequence-Dependent%20Disassembly%20Line%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Gupta%2C%20S.M.%7D%2C%0A%20%20year%20%3D%20%7B2014%7D%2C%0A%20%20journal%20%3D%20%7BProduction%20Planning%20and%20Control%7D%2C%0A%20%20volume%20%3D%20%7B25%7D%2C%0A%20%20number%20%3D%20%7B2%7D%2C%0A%20%20pages%20%3D%20%7B149--160%7D%2C%0A%20%20doi%20%3D%20%7B10.1080%2F09537287.2013.782949%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84889821707%26doi%3D10.1080%252f09537287.2013.782949%26partnerID%3D40%26md5%3Dc05f0a56e7a48e59337f6e22c9c9ba2d%7D%0A%7D%0A" download="kalayciTabuSearchAlgorithm2014.bib" aria-describedby="paper-kalayciTabuSearchAlgorithm2014"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2013" data-search="artificial bee colony algorithm for solving sequence-dependent disassembly line balancing problem kalayci, c.b., gupta, s.m. expert systems with applications 2013">
-            <strong>Artificial Bee Colony Algorithm for Solving Sequence-Dependent Disassembly Line Balancing Problem.</strong>
-            Kalayci, C.B., Gupta, S.M.
-            <em>Expert Systems with Applications</em>, 2013. <a href="https://doi.org/10.1016/j.eswa.2013.06.067" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2013" data-doi="10.1007/s00170-013-4990-1">
+            <span class="year">2013</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciParticleSwarmOptimization2013"><a href="https://doi.org/10.1007/s00170-013-4990-1" target="_blank" rel="noreferrer">A Particle Swarm Optimization Algorithm with Neighborhood-Based Mutation for Sequence-Dependent Disassembly Line Balancing Problem</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, S. M. Gupta</div>
+              <em class="venue">International Journal of Advanced Manufacturing Technology</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1007/s00170-013-4990-1" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciParticleSwarmOptimization2013">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciParticleSwarmOptimization2013%2C%0A%20%20title%20%3D%20%7BA%20Particle%20Swarm%20Optimization%20Algorithm%20with%20Neighborhood-Based%20Mutation%20for%20Sequence-Dependent%20Disassembly%20Line%20Balancing%20Problem%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Gupta%2C%20S.M.%7D%2C%0A%20%20year%20%3D%20%7B2013%7D%2C%0A%20%20journal%20%3D%20%7BInternational%20Journal%20of%20Advanced%20Manufacturing%20Technology%7D%2C%0A%20%20volume%20%3D%20%7B69%7D%2C%0A%20%20number%20%3D%20%7B1-4%7D%2C%0A%20%20pages%20%3D%20%7B197--209%7D%2C%0A%20%20doi%20%3D%20%7B10.1007%2Fs00170-013-4990-1%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84887821595%26doi%3D10.1007%252fs00170-013-4990-1%26partnerID%3D40%26md5%3D7d0587fdde56cf2a548cba00a8528892%7D%0A%7D%0A" download="kalayciParticleSwarmOptimization2013.bib" aria-describedby="paper-kalayciParticleSwarmOptimization2013"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2013" data-search="balancing a sequencedependent disassembly line using simulated annealing algorithm kalayci, c.b., gupta, s.m. applications of management science 2013">
-            <strong>Balancing a Sequencedependent Disassembly Line Using Simulated Annealing Algorithm.</strong>
-            Kalayci, C.B., Gupta, S.M.
-            <em>Applications of Management Science</em>, 2013. <a href="https://doi.org/10.1108/S0276-8976(2013)0000016008" target="_blank" rel="noreferrer">[DOI]</a>
+          <li data-year="2013" data-doi="10.1108/17410381311318909">
+            <span class="year">2013</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciAntColonyOptimization2013"><a href="https://doi.org/10.1108/17410381311318909" target="_blank" rel="noreferrer">Ant Colony Optimization for Sequence-Dependent Disassembly Line Balancing Problem</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, S. M. Gupta</div>
+              <em class="venue">Journal of Manufacturing Technology Management</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1108/17410381311318909" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciAntColonyOptimization2013">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciAntColonyOptimization2013%2C%0A%20%20title%20%3D%20%7BAnt%20Colony%20Optimization%20for%20Sequence-Dependent%20Disassembly%20Line%20Balancing%20Problem%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Gupta%2C%20S.M.%7D%2C%0A%20%20year%20%3D%20%7B2013%7D%2C%0A%20%20journal%20%3D%20%7BJournal%20of%20Manufacturing%20Technology%20Management%7D%2C%0A%20%20volume%20%3D%20%7B24%7D%2C%0A%20%20number%20%3D%20%7B3%7D%2C%0A%20%20pages%20%3D%20%7B413--427%7D%2C%0A%20%20doi%20%3D%20%7B10.1108%2F17410381311318909%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84878666440%26doi%3D10.1108%252f17410381311318909%26partnerID%3D40%26md5%3D2bb521e3e1eb7b6c0fd70f789ed796c5%7D%0A%7D%0A" download="kalayciAntColonyOptimization2013.bib" aria-describedby="paper-kalayciAntColonyOptimization2013"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
-          <li data-year="2012" data-search="a genetic algorithm based examination timetabling model focusing on student success for the case of the college of engineering at pamukkale university, turkey kalayci, c.b., güngör, a. gazi university journal of science 2012">
-            <strong>A Genetic Algorithm Based Examination Timetabling Model Focusing on Student Success for the Case of the College of Engineering at Pamukkale University, Turkey.</strong>
-            Kalayci, C.B., Güngör, A.
-            <em>Gazi University Journal of Science</em>, 2012.
+          <li data-year="2013" data-doi="10.1016/j.eswa.2013.06.067">
+            <span class="year">2013</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciArtificialBeeColony2013"><a href="https://doi.org/10.1016/j.eswa.2013.06.067" target="_blank" rel="noreferrer">Artificial Bee Colony Algorithm for Solving Sequence-Dependent Disassembly Line Balancing Problem</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, S. M. Gupta</div>
+              <em class="venue">Expert Systems with Applications</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1016/j.eswa.2013.06.067" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciArtificialBeeColony2013">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciArtificialBeeColony2013%2C%0A%20%20title%20%3D%20%7BArtificial%20Bee%20Colony%20Algorithm%20for%20Solving%20Sequence-Dependent%20Disassembly%20Line%20Balancing%20Problem%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Gupta%2C%20S.M.%7D%2C%0A%20%20year%20%3D%20%7B2013%7D%2C%0A%20%20journal%20%3D%20%7BExpert%20Systems%20with%20Applications%7D%2C%0A%20%20volume%20%3D%20%7B40%7D%2C%0A%20%20number%20%3D%20%7B18%7D%2C%0A%20%20pages%20%3D%20%7B7231--7241%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.eswa.2013.06.067%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84881185298%26doi%3D10.1016%252fj.eswa.2013.06.067%26partnerID%3D40%26md5%3D6193612653c69185a5fd16ac6cf36053%7D%0A%7D%0A" download="kalayciArtificialBeeColony2013.bib" aria-describedby="paper-kalayciArtificialBeeColony2013"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
+          </li>
+          <li data-year="2013" data-doi="10.1108/S0276-8976(2013)0000016008">
+            <span class="year">2013</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciBalancingSequencedependentDisassembly2013"><a href="https://doi.org/10.1108/S0276-8976(2013)0000016008" target="_blank" rel="noreferrer">Balancing a Sequencedependent Disassembly Line Using Simulated Annealing Algorithm</a></div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, S. M. Gupta</div>
+              <em class="venue">Applications of Management Science</em>
+            </div>
+            <div class="paper-links"><a class="doi" href="https://doi.org/10.1108/S0276-8976(2013)0000016008" target="_blank" rel="noreferrer" aria-describedby="paper-kalayciBalancingSequencedependentDisassembly2013">DOI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external"></use></svg></a><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciBalancingSequencedependentDisassembly2013%2C%0A%20%20title%20%3D%20%7BBalancing%20a%20Sequencedependent%20Disassembly%20Line%20Using%20Simulated%20Annealing%20Algorithm%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20Gupta%2C%20S.M.%7D%2C%0A%20%20year%20%3D%20%7B2013%7D%2C%0A%20%20journal%20%3D%20%7BApplications%20of%20Management%20Science%7D%2C%0A%20%20volume%20%3D%20%7B16%7D%2C%0A%20%20pages%20%3D%20%7B81--103%7D%2C%0A%20%20doi%20%3D%20%7B10.1108%2FS0276-8976(2013)0000016008%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84887413772%26doi%3D10.1108%252fS0276-8976%25282013%25290000016008%26partnerID%3D40%26md5%3Db7d36dd0f7b9fa66799a7f2139a84197%7D%0A%7D%0A" download="kalayciBalancingSequencedependentDisassembly2013.bib" aria-describedby="paper-kalayciBalancingSequencedependentDisassembly2013"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
+          </li>
+          <li data-year="2012" data-doi="">
+            <span class="year">2012</span>
+            <div class="paper">
+              <div class="paper-title" id="paper-kalayciGeneticAlgorithmBased2012">A Genetic Algorithm Based Examination Timetabling Model Focusing on Student Success for the Case of the College of Engineering at Pamukkale University, Turkey</div>
+              <div class="byline"><strong>C. B. Kalayci</strong>, A. Güngör</div>
+              <em class="venue">Gazi University Journal of Science</em>
+            </div>
+            <div class="paper-links"><a class="bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BkalayciGeneticAlgorithmBased2012%2C%0A%20%20title%20%3D%20%7BA%20Genetic%20Algorithm%20Based%20Examination%20Timetabling%20Model%20Focusing%20on%20Student%20Success%20for%20the%20Case%20of%20the%20College%20of%20Engineering%20at%20%7B%7BPamukkale%20University%7D%7D%2C%20%7B%7BTurkey%7D%7D%7D%2C%0A%20%20author%20%3D%20%7BKalayci%2C%20C.B.%20and%20G%C3%BCng%C3%B6r%2C%20A.%7D%2C%0A%20%20year%20%3D%20%7B2012%7D%2C%0A%20%20journal%20%3D%20%7BGazi%20University%20Journal%20of%20Science%7D%2C%0A%20%20volume%20%3D%20%7B25%7D%2C%0A%20%20number%20%3D%20%7B1%7D%2C%0A%20%20pages%20%3D%20%7B137--153%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fwww.scopus.com%2Finward%2Frecord.uri%3Feid%3D2-s2.0-84856583398%26partnerID%3D40%26md5%3D4826b2b311871eab62d29eba4b647d4f%7D%0A%7D%0A" download="kalayciGeneticAlgorithmBased2012.bib" aria-describedby="paper-kalayciGeneticAlgorithmBased2012"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>BibTeX</a></div>
           </li>
         </ol>
       </article>
     </main>
 
     <footer class="footer">
-      <p>&copy; <span data-year></span> Can B. Kalayci</p>
+      <div class="wrap">
+        <div class="contact-list">
+          <div><div class="affiliation">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#building"></use></svg>
+              <a href="https://www.pau.edu.tr/" target="_blank" rel="noreferrer"><span data-i18n-en="Pamukkale University" data-i18n-tr="Pamukkale Üniversitesi">Pamukkale University</span></a>
+              <span class="dot" aria-hidden="true"></span>
+              <a href="https://www.pau.edu.tr/endustri/" target="_blank" rel="noreferrer"><span data-i18n-en="Industrial Engineering" data-i18n-tr="Endüstri Mühendisliği">Industrial Engineering</span></a>
+            </div><a class="email" href="mailto:cbkalayci@pau.edu.tr"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"></use></svg>cbkalayci@pau.edu.tr</a></div>
+          <ul class="profiles">
+              <li><a href="https://scholar.google.com/citations?user=iHetZQAAAAJ" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#scholar"></use></svg>Google Scholar</a></li>
+              <li><a href="https://orcid.org/0000-0003-2355-7015" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#orcid"></use></svg>ORCID</a></li>
+              <li><a href="https://www.scopus.com/authid/detail.uri?authorId=54951330900" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#scopus"></use></svg>Scopus</a></li>
+              <li><a href="https://www.linkedin.com/in/cbkalayci" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"></use></svg>LinkedIn</a></li>
+            </ul>
+        </div>
+        <div class="footline">
+          <span>&copy; <span data-year></span> Can B. Kalayci</span>
+          <span data-i18n-en="Kınıklı Campus, 20160 Denizli, Türkiye" data-i18n-tr="Kınıklı Kampüsü, 20160 Denizli, Türkiye">Kınıklı Campus, 20160 Denizli, Türkiye</span>
+          <a href="#top"><span data-i18n-en="Back to top" data-i18n-tr="Başa dön">Back to top</span> <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#up"></use></svg></a>
+        </div>
+      </div>
     </footer>
 
     <script src="/script.js"></script>
